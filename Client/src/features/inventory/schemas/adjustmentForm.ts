@@ -1,10 +1,15 @@
 import { z } from 'zod'
+import { i18n } from '@/i18n/config'
 
-export const adjustmentForm = z.object({
-  delta: z.string().trim().regex(/^-?\d+$/, 'Tam ədəd daxil edin.').refine((value) => {
-    const amount = Number(value)
-    return Number.isInteger(amount) && amount !== 0 && amount >= -2147483648 && amount <= 2147483647
-  }, 'Sıfırdan fərqli, 32 bit diapazonunda tam ədəd daxil edin.'),
-  reason: z.string().max(500, 'Ən çox 500 işarə yazın.').trim().min(1, 'Səbəbi daxil edin.'),
-})
-export type AdjustmentForm = z.infer<typeof adjustmentForm>
+export function buildAdjustmentFormSchema() {
+  const t = (key: string) => i18n.t(key, { ns: 'operator' })
+  return z.object({
+    delta: z.string().trim().regex(/^-?\d+$/, t('inventory.validation.integerRequired')).refine((value) => {
+      const amount = Number(value)
+      return Number.isInteger(amount) && amount !== 0 && amount >= -2147483648 && amount <= 2147483647
+    }, t('inventory.validation.nonZero32')),
+    reason: z.string().max(500, t('inventory.validation.reasonMax')).trim().min(1, t('inventory.validation.reasonRequired')),
+  })
+}
+
+export type AdjustmentForm = z.infer<ReturnType<typeof buildAdjustmentFormSchema>>

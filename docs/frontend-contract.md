@@ -1,10 +1,13 @@
-# CommerceMesh Phase 02 frontend contract
+# CommerceMesh frontend contract (Phase 02 baseline + Phase 04 redesign)
 
 All application traffic uses the same-origin `/api` prefix. The Vite server forwards it to the Phase 01 gateway. Private calls use a 15-minute bearer held in memory and pass the gateway and downstream role checks. Auth profile comes from login or registration. Reauthentication is required after reload or expiry.
 
+Phase 04 adds bilingual `en` (default) / `az` localization via `i18next` + `react-i18next` (persisted in `localStorage` under `commercemesh.locale`, no browser auto-detection), separates `/` into a dedicated editorial `HomePage` with scroll-driven saga storytelling and featured catalog discovery while keeping `/catalog` as the full searchable catalog, and preserves every verified Phase 01 backend route, payload, role guard, idempotency guarantee, and optimistic concurrency contract untouched.
+
 | Screen | Role | Gateway call and input | Success projection | Important failures |
 | --- | --- | --- | --- | --- |
-| `/`, `/catalog` | Public | `GET /api/catalog/products` with `search`, `page`, `pageSize` | `200` page of active `id`, `sku`, `name`, `description`, `priceMinor`, `currency` | `400` invalid query, `503` unavailable |
+| `/` (Home) | Public | `GET /api/catalog/products?page=1&pageSize=20` (featured discovery) | `200` page of active `id`, `sku`, `name`, `description`, `priceMinor`, `currency` | `400` invalid query, `503` unavailable |
+| `/catalog` | Public | `GET /api/catalog/products` with `search`, `page`, `pageSize` | `200` page of active `id`, `sku`, `name`, `description`, `priceMinor`, `currency` | `400` invalid query, `503` unavailable |
 | `/cart` | Public | `GET /api/catalog/products/{id}` for local product IDs and quantities | `200` active product, preview in minor units | `404` unavailable line, `503` retry |
 | `/login` | Public | `POST /api/auth/login` with `email`, `password` | `200` `accessToken`, `expiresAt`, `user` with ID, name, email and roles | `400`, `401` generic credentials, `429` |
 | `/register` | Public | `POST /api/auth/register` with `fullName`, `email`, `password` | `201` same envelope, Customer role | `400`, `409` duplicate, `429` |
@@ -18,8 +21,8 @@ All application traffic uses the same-origin `/api` prefix. The Vite server forw
 | `/ops/catalog` | Operator | `GET /api/ops/catalog/products` with `search`, `page`, `pageSize`. `POST /api/ops/catalog/products`, `PUT /api/ops/catalog/products/{id}` with `sku`, `name`, `description`, `priceMinor`, `isActive`, and `version` on update | `200` page/update or `201` create. Product includes `isActive`, `version`, `createdAt`, `updatedAt` | `400`, `404`, `409` duplicate SKU or version |
 | `/ops/inventory` | Operator | `GET /api/ops/inventory` with `page`, `pageSize`. `POST /api/ops/inventory/adjust` with `productId`, nonzero `delta`, `reason`, `expectedVersion` | `200` page/row of `productId`, `availableQty`, `reservedQty`, `version` | `400`, `404`, `409` version, `422` invalid balance, `503` Catalog unavailable |
 
-Pages are one-based, size 20 by default and at most 100. Pages return `items`, `page`, `pageSize`, `totalCount`. The Orders API bounds the page number at 100000. JSON int64 values cross the client contract losslessly. Statuses use exact backend string codes. Customer timeline reason is redacted by Orders. Use `ProblemDetails` status, code, field errors and trace ID where available, with generic fallback for proxy/transport failures.
+Pages are one-based, size 20 by default and at most 100. Pages return `items`, `page`, `pageSize`, `totalCount`. The Orders API bounds the page number at 100000. JSON int64 values cross the client contract losslessly. Statuses and event types use exact backend wire codes mapped to localized display labels with raw fallback. Backend error text is never parsed; errors map strictly by `ProblemDetails` `code` and HTTP `status` with trace ID where available.
 
 Only an order in active processing polls every two seconds. `Paid` waits for inventory commit. `Compensating` waits for the required release/refund acknowledgement. `202` is acceptance. Ambiguous checkout submissions reuse the original request and key. Operator writes require manual reconciliation, fresh versions and a deliberate resubmit on conflict.
 
-Phase 02 uses the approved baseline. The gateway exposes no saga age timestamp, transport payload or delivery history, order-to-OTLP link, uptime history, or direct Operator stock/product detail reads. The UI shows current deadline, recorded events, order correlation ID, readiness observations, and versioned list rows. Backend extensions require separate approval.
+Phase 04 preserves the approved Phase 01 baseline. The gateway exposes no saga age timestamp, transport payload or delivery history, order-to-OTLP link, uptime history, or direct Operator stock/product detail reads. All operator counters reflect real `totalCount` and current-page counts only. Backend extensions require separate approval.

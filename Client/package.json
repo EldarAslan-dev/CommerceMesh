@@ -16,15 +16,21 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@hookform/resolvers": "7.0.13",
     "@tanstack/react-query": "5.108.7",
     "axios": "1.22.0",
+    "gsap": "3.15.1",
+    "i18next": "27.2.12",
     "lossless-json": "4.3.4",
     "lucide-react": "1.90.0",
     "motion": "15.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.93.0",
+    "react-i18next": "18.0.3",
     "react-router-dom": "7.18.7",
     "zod": "4.6.7",
     "zustand": "5.1.0"

@@ -1,104 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="banner-static-title banner-static-desc">
-  <title id="banner-static-title">CommerceMesh — Distributed Commerce Capstone</title>
-  <desc id="banner-static-desc">Static banner for CommerceMesh: event-driven checkout, saga orchestration, transactional outbox and inbox, and failure compensation across bounded .NET 10 microservices.</desc>
+  <title id="banner-static-title">CommerceMesh — Distributed Commerce Platform</title>
+  <desc id="banner-static-desc">Static banner for CommerceMesh: event-driven checkout, saga orchestration, transactional outbox and inbox, and failure compensation across bounded .NET 10 services.</desc>
   <defs>
+    <linearGradient id="obsidian-bg-static" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071A12"/>
+      <stop offset="62%" stop-color="#123824"/>
+      <stop offset="100%" stop-color="#245D39"/>
+    </linearGradient>
+    <pattern id="mesh-grid-static" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#B9F58B" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
     <clipPath id="frame-clip-static">
       <rect x="0" y="0" width="1200" height="320" rx="20"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#frame-clip-static)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-    <!-- Deep Forest canvas -->
-    <rect x="0" y="0" width="1200" height="320" fill="#1B3B1A"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#obsidian-bg-static)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#mesh-grid-static)"/>
 
-    <!-- Subtle architectural grid and concentric brand arcs -->
-    <g stroke="#2E5D2C" stroke-width="1" opacity="0.55">
+    <g stroke="#245D39" stroke-width="1" opacity="0.65">
       <line x1="720" y1="0" x2="720" y2="320"/>
       <line x1="0" y1="264" x2="720" y2="264"/>
     </g>
-    <g fill="none" stroke="#2E5D2C" stroke-width="1.2" opacity="0.65">
+    <g fill="none" stroke="#4E9864" stroke-width="1" opacity="0.28">
       <circle cx="962" cy="160" r="145"/>
       <circle cx="962" cy="160" r="205"/>
       <circle cx="962" cy="160" r="265"/>
     </g>
 
-    <!-- Right-side schematic backdrop card -->
-    <rect x="748" y="34" width="416" height="252" rx="16" fill="#2E5D2C" fill-opacity="0.34" stroke="#5B8F43" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="772" y="62" fill="#C7E9A5" font-size="11" font-weight="600" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BOUNDED CHECKOUT MESH</text>
-    <circle cx="1136" cy="58" r="4" fill="#8FCF6A"/>
+    <rect x="748" y="34" width="416" height="252" rx="16" fill="#071A12" fill-opacity="0.72" stroke="#4E9864" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="772" y="62" fill="#B9F58B" font-size="11" font-weight="700" letter-spacing="1.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">BOUNDED CHECKOUT MESH</text>
+    <circle cx="1136" cy="58" r="4" fill="#B9F58B"/>
 
-    <!-- Topology connectors -->
     <line x1="956" y1="108" x2="956" y2="136" stroke="#C7E9A5" stroke-width="1.8"/>
     <polygon points="956,136 951,128 961,128" fill="#C7E9A5"/>
 
     <path d="M890 184 L890 198 L820 198 L820 214" fill="none" stroke="#C7E9A5" stroke-width="1.6" stroke-opacity="0.85"/>
-    <line x1="956" y1="184" x2="956" y2="214" stroke="#8FCF6A" stroke-width="2" stroke-dasharray="6 6"/>
-    <path d="M1022 184 L1022 198 L1092 198 L1092 214" fill="none" stroke="#8FCF6A" stroke-width="2" stroke-dasharray="6 6"/>
+    <line x1="956" y1="184" x2="956" y2="214" stroke="#B9F58B" stroke-width="2" stroke-dasharray="6 6"/>
+    <path d="M1022 184 L1022 198 L1092 198 L1092 214" fill="none" stroke="#B9F58B" stroke-width="2" stroke-dasharray="6 6"/>
 
-    <!-- Gateway Node -->
-    <rect x="862" y="74" width="188" height="34" rx="8" fill="#1B3B1A" stroke="#5B8F43" stroke-width="1.3"/>
-    <circle cx="880" cy="91" r="4" fill="#8FCF6A"/>
-    <text x="893" y="95" fill="#F3FBE6" font-size="12.5" font-weight="600">YARP Gateway</text>
+    <rect x="862" y="74" width="188" height="34" rx="8" fill="#123824" stroke="#4E9864" stroke-width="1.3"/>
+    <circle cx="880" cy="91" r="4" fill="#B9F58B"/>
+    <text x="893" y="95" fill="#F8FCEF" font-size="12.5" font-weight="600">YARP Gateway</text>
     <text x="998" y="95" fill="#C7E9A5" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">:5080</text>
 
-    <!-- Orders Saga Orchestrator Node -->
-    <rect x="836" y="138" width="240" height="46" rx="10" fill="#2E5D2C" stroke="#8FCF6A" stroke-width="1.6"/>
-    <circle cx="856" cy="161" r="4.5" fill="#8FCF6A"/>
-    <text x="871" y="158" fill="#F3FBE6" font-size="13.5" font-weight="700">Orders Service</text>
+    <rect x="836" y="138" width="240" height="46" rx="10" fill="#245D39" stroke="#B9F58B" stroke-width="1.6"/>
+    <circle cx="856" cy="161" r="4.5" fill="#B9F58B"/>
+    <text x="871" y="158" fill="#F8FCEF" font-size="13.5" font-weight="700">Orders Service</text>
     <text x="871" y="174" fill="#C7E9A5" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Saga · Outbox · Auth</text>
 
-    <!-- Catalog Node -->
-    <rect x="766" y="216" width="112" height="48" rx="9" fill="#1B3B1A" stroke="#5B8F43" stroke-width="1.3"/>
-    <text x="822" y="238" text-anchor="middle" fill="#F3FBE6" font-size="12.5" font-weight="600">Catalog</text>
+    <rect x="766" y="216" width="112" height="48" rx="9" fill="#123824" stroke="#4E9864" stroke-width="1.3"/>
+    <text x="822" y="238" text-anchor="middle" fill="#F8FCEF" font-size="12.5" font-weight="600">Catalog</text>
     <text x="822" y="254" text-anchor="middle" fill="#C7E9A5" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">HTTP · PG</text>
 
-    <!-- Inventory Node -->
-    <rect x="898" y="216" width="116" height="48" rx="9" fill="#1B3B1A" stroke="#8FCF6A" stroke-width="1.3"/>
-    <text x="956" y="238" text-anchor="middle" fill="#F3FBE6" font-size="12.5" font-weight="600">Inventory</text>
-    <text x="956" y="254" text-anchor="middle" fill="#8FCF6A" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AMQP · PG</text>
+    <rect x="898" y="216" width="116" height="48" rx="9" fill="#123824" stroke="#B9F58B" stroke-width="1.3"/>
+    <text x="956" y="238" text-anchor="middle" fill="#F8FCEF" font-size="12.5" font-weight="600">Inventory</text>
+    <text x="956" y="254" text-anchor="middle" fill="#B9F58B" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AMQP · PG</text>
 
-    <!-- PaymentSandbox Node -->
-    <rect x="1034" y="216" width="112" height="48" rx="9" fill="#1B3B1A" stroke="#8FCF6A" stroke-width="1.3"/>
-    <text x="1090" y="238" text-anchor="middle" fill="#F3FBE6" font-size="12.5" font-weight="600">Payment</text>
-    <text x="1090" y="254" text-anchor="middle" fill="#8FCF6A" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Sandbox · PG</text>
+    <rect x="1034" y="216" width="112" height="48" rx="9" fill="#123824" stroke="#B9F58B" stroke-width="1.3"/>
+    <text x="1090" y="238" text-anchor="middle" fill="#F8FCEF" font-size="12.5" font-weight="600">Payment</text>
+    <text x="1090" y="254" text-anchor="middle" fill="#B9F58B" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Sandbox · PG</text>
 
-    <!-- Left-side Brand Content -->
-    <rect x="52" y="42" width="270" height="28" rx="14" fill="#2E5D2C" stroke="#5B8F43" stroke-width="1"/>
-    <circle cx="68" cy="56" r="4" fill="#8FCF6A"/>
-    <text x="80" y="60" fill="#C7E9A5" font-size="11" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DISTRIBUTED COMMERCE CAPSTONE</text>
+    <rect x="52" y="42" width="290" height="28" rx="14" fill="#071A12" fill-opacity="0.72" stroke="#4E9864" stroke-width="1"/>
+    <circle cx="68" cy="56" r="4" fill="#B9F58B"/>
+    <text x="80" y="60" fill="#B9F58B" font-size="11" font-weight="700" letter-spacing="1.15" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">DISTRIBUTED COMMERCE PLATFORM</text>
 
-    <!-- Original CommerceMesh SVG Mark -->
     <g transform="translate(52, 94) scale(1.25)">
-      <rect width="48" height="48" rx="11" fill="#2E5D2C" stroke="#8FCF6A" stroke-width="1.4"/>
-      <path d="M12 30V17l8-4.5 8 4.5v13l-8 4.5L12 30Z" fill="none" stroke="#F3FBE6" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="m20 30 8 4.5 8-4.5V17l-8-4.5-8 4.5v13Z" fill="none" stroke="#8FCF6A" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect width="48" height="48" rx="11" fill="#071A12" stroke="#B9F58B" stroke-width="1.4"/>
+      <path d="M12 30V17l8-4.5 8 4.5v13l-8 4.5L12 30Z" fill="none" stroke="#F8FCEF" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="m20 30 8 4.5 8-4.5V17l-8-4.5-8 4.5v13Z" fill="none" stroke="#B9F58B" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="m12 17 8 5 8-5 8 5M20 22v12.5" fill="none" stroke="#C7E9A5" stroke-width="2.2" stroke-linejoin="round"/>
     </g>
 
-    <!-- Wordmark & Tagline -->
-    <text x="130" y="138" fill="#F3FBE6" font-size="44" font-weight="700" letter-spacing="-0.8">CommerceMesh</text>
-    <text x="52" y="188" fill="#F3FBE6" font-size="17" font-weight="500">Event-driven checkout, saga orchestration, and failure compensation</text>
-    <text x="52" y="213" fill="#C7E9A5" font-size="15.5" font-weight="400">across four independently persisted .NET 10 services and a React console.</text>
+    <text x="130" y="138" fill="#F8FCEF" font-size="44" font-weight="700" letter-spacing="-0.8">CommerceMesh</text>
+    <text x="52" y="188" fill="#F8FCEF" font-size="17" font-weight="500">Event-driven checkout, saga orchestration, and failure compensation</text>
+    <text x="52" y="213" fill="#C7E9A5" font-size="15.5" font-weight="400">across four .NET 10 services and a bilingual EN/AZ React console.</text>
 
-    <!-- Bottom capability tags -->
     <g font-size="11.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
-      <rect x="52" y="276" width="84" height="26" rx="6" fill="#2E5D2C"/>
-      <text x="94" y="293" text-anchor="middle" fill="#F3FBE6">.NET 10</text>
+      <rect x="52" y="276" width="82" height="26" rx="6" fill="#071A12" stroke="#245D39" stroke-width="1"/>
+      <text x="93" y="293" text-anchor="middle" fill="#F8FCEF">.NET 10</text>
 
-      <rect x="146" y="276" width="136" height="26" rx="6" fill="#2E5D2C"/>
-      <text x="214" y="293" text-anchor="middle" fill="#C7E9A5">4 PostgreSQL DBs</text>
+      <rect x="144" y="276" width="136" height="26" rx="6" fill="#071A12" stroke="#245D39" stroke-width="1"/>
+      <text x="212" y="293" text-anchor="middle" fill="#C7E9A5">4 PostgreSQL DBs</text>
 
-      <rect x="292" y="276" width="160" height="26" rx="6" fill="#2E5D2C"/>
-      <text x="372" y="293" text-anchor="middle" fill="#8FCF6A">RabbitMQ Outbox</text>
+      <rect x="290" y="276" width="156" height="26" rx="6" fill="#071A12" stroke="#245D39" stroke-width="1"/>
+      <text x="368" y="293" text-anchor="middle" fill="#B9F58B">RabbitMQ Outbox</text>
 
-      <rect x="462" y="276" width="126" height="26" rx="6" fill="#2E5D2C"/>
-      <text x="525" y="293" text-anchor="middle" fill="#C7E9A5">OpenTelemetry</text>
+      <rect x="456" y="276" width="124" height="26" rx="6" fill="#071A12" stroke="#245D39" stroke-width="1"/>
+      <text x="518" y="293" text-anchor="middle" fill="#C7E9A5">OpenTelemetry</text>
 
-      <rect x="598" y="276" width="102" height="26" rx="6" fill="#2E5D2C"/>
-      <text x="649" y="293" text-anchor="middle" fill="#F3FBE6">React 19</text>
+      <rect x="590" y="276" width="110" height="26" rx="6" fill="#071A12" stroke="#245D39" stroke-width="1"/>
+      <text x="645" y="293" text-anchor="middle" fill="#F8FCEF">React EN/AZ</text>
     </g>
   </g>
 
-  <!-- Crisp outer border -->
-  <rect x="1" y="1" width="1198" height="318" rx="19.5" fill="none" stroke="#5B8F43" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19.5" fill="none" stroke="#4E9864" stroke-opacity="0.6" stroke-width="1.5"/>
 </svg>

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import type { useAuth } from '@/features/auth/hooks/useAuth'
+import { i18n } from '@/i18n/config'
 import { read, write } from '@/lib/api'
 import { ApiError } from '@/lib/errors'
 import { int64, pageSchema, timestamp, uuid } from '@/types/api'
@@ -43,22 +44,22 @@ const timelineSchema = z.object({
 export type OrderDetails = z.infer<typeof orderSchema>
 export type TimelineEntry = z.infer<typeof timelineSchema>
 
-export const orderLabels: Record<OrderStatus, string> = {
-  Pending: 'Gözləmədə',
-  StockReserved: 'Stok ayrılıb',
-  Paid: 'Ödəniş tamamlanıb',
-  Confirmed: 'Təsdiqlənib',
-  Compensating: 'Kompensasiya gedir',
-  Failed: 'Uğursuz',
+export function orderStatusLabel(status: string) {
+  return i18n.t(`orderStatus.${status}`, { ns: 'common', defaultValue: status })
 }
 
-export const orderDescriptions: Record<OrderStatus, string> = {
-  Pending: 'Sifariş qəbul edilib. Stok yoxlamasının nəticəsi gözlənilir.',
-  StockReserved: 'Anbar məhsulları ayırıb. Sınaq ödənişinin nəticəsi gözlənilir.',
-  Paid: 'Sınaq ödənişi tamamlanıb. Anbar rezervi təsdiqlədikdən sonra sifariş tamamlanacaq.',
-  Confirmed: 'Anbar rezervi təsdiqləyib və sifariş tamamlanıb.',
-  Compensating: 'Sistem əvvəlki əməliyyatları geri qaytarır. Sifariş tələb olunan təsdiqləri gözləyir.',
-  Failed: 'Sifariş tamamlanmadı. Aşağıdakı hadisələr sifarişin gedişini göstərir.',
+export function orderStatusDescription(status: string) {
+  return i18n.t(`orderDescription.${status}`, { ns: 'common', defaultValue: status })
+}
+
+export function describeSagaEvent(type: string): string {
+  if (type.startsWith('Deferred:')) {
+    return i18n.t('events.deferredPrefix', { ns: 'common', label: describeSagaEvent(type.slice(9)) })
+  }
+  if (type.startsWith('Late:')) {
+    return i18n.t('events.latePrefix', { ns: 'common', label: describeSagaEvent(type.slice(5)) })
+  }
+  return i18n.t(`events.${type}`, { ns: 'common', defaultValue: type })
 }
 
 export const orderTones = {

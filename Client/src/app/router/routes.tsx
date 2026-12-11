@@ -2,12 +2,13 @@ import { lazy, Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { PublicLayout } from '@/components/layouts/PublicLayout'
 import { AccessPage } from '@/pages/AccessPage'
+import { CatalogPage } from '@/pages/catalog/CatalogPage'
+import { HomePage } from '@/pages/home/HomePage'
 import { ProtectedRoute } from './ProtectedRoute'
 import { RoleRoute } from './RoleRoute'
 import { RouteLoading } from './RouteLoading'
 import { RouteErrorPage } from './RouteErrorPage'
 
-const Catalog = lazy(() => import('@/pages/catalog/CatalogPage').then(module => ({ default: module.CatalogPage })))
 const Cart = lazy(() => import('@/pages/catalog/CartPage').then(module => ({ default: module.CartPage })))
 const loadAuthPages = () => import('@/pages/auth/AuthPages')
 const Login = lazy(() => loadAuthPages().then(module => ({ default: module.LoginPage })))
@@ -28,8 +29,8 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     ErrorBoundary: RouteErrorPage,
     children: [
-      { index: true, element: <Navigate to="/catalog" replace /> },
-      { path: 'catalog', element: <Catalog /> },
+      { index: true, element: <HomePage /> },
+      { path: 'catalog', element: <CatalogPage /> },
       { path: 'cart', element: <Cart /> },
       { path: 'login', element: <Login /> },
       { path: 'register', element: <Register /> },

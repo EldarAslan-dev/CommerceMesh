@@ -1,21 +1,39 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { z } from 'zod'
-import { uuid } from '@/types/api'
 
 export const maxCartLines = 20
 export const maxLineQuantity = 99
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-export const cartLineSchema = z.object({
-  productId: uuid,
-  quantity: z.number().int().min(1).max(maxLineQuantity),
-})
+export interface CartLine {
+  productId: string
+  quantity: number
+}
 
-export type CartLine = z.infer<typeof cartLineSchema>
+function isValidLine(line: unknown): line is CartLine {
+  if (!line || typeof line !== 'object') return false
+  const { productId, quantity } = line as Record<string, unknown>
+  return (
+    typeof productId === 'string' &&
+    uuidPattern.test(productId) &&
+    typeof quantity === 'number' &&
+    Number.isInteger(quantity) &&
+    quantity >= 1 &&
+    quantity <= maxLineQuantity
+  )
+}
 
-const cartLinesSchema = z.array(cartLineSchema).max(maxCartLines).refine(
-  (lines) => new Set(lines.map((line) => line.productId)).size === lines.length,
-)
+function parseLines(raw: unknown): CartLine[] | null {
+  if (!Array.isArray(raw) || raw.length > maxCartLines) return null
+  const seen = new Set<string>()
+  const out: CartLine[] = []
+  for (const item of raw) {
+    if (!isValidLine(item) || seen.has(item.productId)) return null
+    seen.add(item.productId)
+    out.push({ productId: item.productId, quantity: item.quantity })
+  }
+  return out
+}
 
 type Cart = {
   lines: CartLine[]
@@ -37,12 +55,12 @@ export const useCart = create<Cart>()(persist((set, get) => ({
       return true
     }
     if (lines.length >= maxCartLines) return false
-    if (!cartLineSchema.safeParse({ productId, quantity: 1 }).success) return false
+    if (!isValidLine({ productId, quantity: 1 })) return false
     set({ lines: [...lines, { productId, quantity: 1 }] })
     return true
   },
   setQuantity: (productId, quantity) => {
-    if (!cartLineSchema.safeParse({ productId, quantity }).success) return
+    if (!isValidLine({ productId, quantity })) return
     set(({ lines }) => ({ lines: lines.map((line) => line.productId === productId ? { productId, quantity } : line) }))
   },
   remove: (productId) => set(({ lines }) => ({ lines: lines.filter((line) => line.productId !== productId) })),
@@ -54,14 +72,14 @@ export const useCart = create<Cart>()(persist((set, get) => ({
     }))
   },
   replace: (lines) => {
-    const result = cartLinesSchema.safeParse(lines)
-    if (result.success) set({ lines: result.data })
+    const parsed = parseLines(lines)
+    if (parsed) set({ lines: parsed })
   },
 }), {
   name: 'commercemesh-cart',
   partialize: ({ lines }) => ({ lines }),
   merge: (stored, current) => {
-    const parsed = z.object({ lines: cartLinesSchema }).safeParse(stored)
-    return parsed.success ? { ...current, lines: parsed.data.lines } : current
+    const lines = stored && typeof stored === 'object' ? parseLines((stored as Record<string, unknown>).lines) : null
+    return lines ? { ...current, lines } : current
   },
 }))

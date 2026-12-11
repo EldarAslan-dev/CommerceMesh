@@ -1,65 +1,125 @@
 import { Activity, Boxes, ChevronsUpDown, GitBranch, Layers3, LogOut, Menu, ScrollText } from 'lucide-react'
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { Dialog } from '@/components/ui/Dialog'
+import { MotionProvider } from '@/components/ui/MotionPrimitives'
+import { useAuth } from '@/features/auth/hooks/useAuth'
+import { ensureOperatorNamespace } from '@/i18n/config'
 import { Brand } from './Brand'
 import { RouteFocus } from './RouteFocus'
 import { RouteLoading } from '@/app/router/RouteLoading'
 import '@/styles/operator-layout.css'
 
-const items = [
-  { to: '/ops/sagas', text: 'Saga axınları', icon: GitBranch },
-  { to: '/ops/events', text: 'Hadisələr', icon: ScrollText },
-  { to: '/ops/services', text: 'Xidmətlər', icon: Activity },
-  { to: '/ops/catalog', text: 'Kataloq', icon: Layers3 },
-  { to: '/ops/inventory', text: 'Stok', icon: Boxes },
-]
+const navItems = [
+  { to: '/ops/sagas', key: 'shell.sagas', icon: GitBranch },
+  { to: '/ops/events', key: 'shell.events', icon: ScrollText },
+  { to: '/ops/services', key: 'shell.services', icon: Activity },
+  { to: '/ops/catalog', key: 'shell.catalog', icon: Layers3 },
+  { to: '/ops/inventory', key: 'shell.inventory', icon: Boxes },
+] as const
 
 function OpsNav({ onNavigate }: { onNavigate?: () => void }) {
-  return <nav aria-label="Operator menyusu" className="ops-nav">
-    {items.map(({ to, text, icon: Icon }) => <NavLink key={to} to={to} onClick={onNavigate} title={text}>
-      <Icon size={19} aria-hidden="true" />{text}
-    </NavLink>)}
-  </nav>
+  const { t } = useTranslation('operator')
+  return (
+    <nav aria-label={t('shell.navAria')} className="ops-nav">
+      {navItems.map(({ to, key, icon: Icon }) => {
+        const label = t(key)
+        return (
+          <NavLink key={to} to={to} onClick={onNavigate} title={label}>
+            <Icon size={18} aria-hidden="true" />
+            <span>{label}</span>
+          </NavLink>
+        )
+      })}
+    </nav>
+  )
 }
 
 export function AppLayout() {
+  const { t, i18n } = useTranslation(['operator', 'common'])
+  const [ready, setReady] = useState(() => i18n.hasResourceBundle(i18n.language === 'az' ? 'az' : 'en', 'operator'))
   const [drawer, setDrawer] = useState(false)
   const [compact, setCompact] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const { signOut } = useAuth()
-  const section = items.find(item => location.pathname.startsWith(item.to))
-  return <div className={`ops-shell ${compact ? 'compact' : ''}`}>
-    <RouteFocus />
-    <a href="#main-content" className="skip-link">Əsas məzmuna keç</a>
-    <aside className="ops-sidebar">
-      <Brand to="/ops/sagas" />
-      <div className="sidebar-title"><span>İdarəetmə</span><button className="icon-button collapse-sidebar" type="button"
-        aria-pressed={compact} aria-label={compact ? 'Menyunu genişləndir' : 'Menyunu yığ'}
-        onClick={() => setCompact(value => !value)}><ChevronsUpDown size={17} /></button></div>
-      <OpsNav />
-      <Link className="ops-store-link" to="/catalog">Mağazaya keç</Link>
-    </aside>
-    <div className="ops-workspace">
-      <header className="ops-topbar">
-        <button type="button" className="icon-button drawer-button" aria-label="Menyunu aç"
-          onClick={() => setDrawer(true)}><Menu size={20} /></button>
-        <span className="ops-breadcrumb">İdarəetmə <b aria-hidden="true">/</b> {section?.text}</span>
-        <span className="operator-tag">Operator</span>
-        <button type="button" className="icon-button" aria-label="Çıxış" onClick={() => {
-          signOut()
-          void navigate('/login')
-        }}><LogOut size={19} /></button>
-      </header>
-      <main id="main-content" tabIndex={-1} className="ops-main">
-        <Suspense fallback={<RouteLoading />}><Outlet /></Suspense>
-      </main>
-    </div>
-    {drawer && <Dialog title="İdarəetmə" onClose={() => setDrawer(false)}>
-      <OpsNav onNavigate={() => setDrawer(false)} />
-      <Link className="ops-store-link" to="/catalog" onClick={() => setDrawer(false)}>Mağazaya keç</Link>
-    </Dialog>}
-  </div>
+
+  useEffect(() => {
+    let active = true
+    void ensureOperatorNamespace().then(() => {
+      if (active) setReady(true)
+    })
+    return () => { active = false }
+  }, [i18n.language])
+
+  const section = navItems.find(item => location.pathname.startsWith(item.to))
+
+  return (
+    <MotionProvider>
+      <div className={`ops-shell ${compact ? 'compact' : ''}`}>
+        <RouteFocus />
+        <a href="#main-content" className="skip-link">{t('common:nav.skipToMain')}</a>
+        <aside className="ops-sidebar">
+          <Brand to="/ops/sagas" />
+          <div className="sidebar-title">
+            <span>{t('operator:shell.sectionTitle')}</span>
+            <button
+              className="icon-button collapse-sidebar"
+              type="button"
+              aria-pressed={compact}
+              aria-label={compact ? t('operator:shell.expandMenu') : t('operator:shell.collapseMenu')}
+              onClick={() => setCompact(value => !value)}
+            >
+              <ChevronsUpDown size={17} aria-hidden="true" />
+            </button>
+          </div>
+          {ready && <OpsNav />}
+          <Link className="ops-store-link" to="/">{t('operator:shell.backToStorefront')}</Link>
+        </aside>
+        <div className="ops-workspace">
+          <header className="ops-topbar">
+            <button
+              type="button"
+              className="icon-button drawer-button"
+              aria-label={t('common:nav.openMenu')}
+              data-testid="ops-drawer-open"
+              onClick={() => setDrawer(true)}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+            <span className="ops-breadcrumb">
+              {t('operator:shell.sectionTitle')} <b aria-hidden="true">/</b> {section ? t(`operator:${section.key}`) : ''}
+            </span>
+            <LanguageSwitcher />
+            <span className="operator-tag">{t('operator:shell.roleTag')}</span>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={t('common:nav.signOut')}
+              data-testid="ops-signout"
+              onClick={() => {
+                signOut()
+                void navigate('/login')
+              }}
+            >
+              <LogOut size={19} aria-hidden="true" />
+            </button>
+          </header>
+          <main id="main-content" tabIndex={-1} className="ops-main">
+            {ready ? <Suspense fallback={<RouteLoading />}><Outlet /></Suspense> : <RouteLoading />}
+          </main>
+        </div>
+        {drawer && (
+          <Dialog title={t('operator:shell.sectionTitle')} onClose={() => setDrawer(false)}>
+            <OpsNav onNavigate={() => setDrawer(false)} />
+            <Link className="ops-store-link" to="/" onClick={() => setDrawer(false)}>
+              {t('operator:shell.backToStorefront')}
+            </Link>
+          </Dialog>
+        )}
+      </div>
+    </MotionProvider>
+  )
 }

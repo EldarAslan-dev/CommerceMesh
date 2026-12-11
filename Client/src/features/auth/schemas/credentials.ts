@@ -1,13 +1,21 @@
 import { z } from 'zod'
+import { i18n } from '@/i18n/config'
 
-const email = z.string().trim().max(254, 'E-poçt ən çox 254 simvol ola bilər.').email('Düzgün e-poçt ünvanı daxil edin.')
-const password = z.string().min(1, 'Parolu daxil edin.').max(72, 'Parol ən çox 72 simvol ola bilər.')
+const t = (key: string) => i18n.t(key, { ns: 'common' })
 
-export const credentials = z.object({ email, password, fullName: z.string() })
-export const registration = credentials.extend({
-  fullName: z.string().trim().min(1, 'Ad və soyadı daxil edin.').max(100, 'Ad ən çox 100 simvol ola bilər.'),
-  password: password.min(12, 'Parol ən azı 12 simvol olmalıdır.').refine(value => {
-    const bytes = new TextEncoder().encode(value).length
-    return bytes >= 12 && bytes <= 72 && value.trim() !== '' && !value.includes('\u0000')
-  }, 'Parol 12–72 UTF-8 bayt arasında olmalıdır.'),
-})
+export function buildAuthSchemas() {
+  const email = z.string().trim().max(254, t('auth.validation.emailMax')).email(t('auth.validation.emailInvalid'))
+  const password = z.string().min(1, t('auth.validation.passwordRequired')).max(72, t('auth.validation.passwordMax'))
+
+  const credentials = z.object({ email, password, fullName: z.string() })
+  const registration = credentials.extend({
+    fullName: z.string().trim().min(1, t('auth.validation.fullNameRequired')).max(100, t('auth.validation.fullNameMax')),
+    password: password.min(12, t('auth.validation.passwordMin')).refine(value => {
+      const bytes = new TextEncoder().encode(value).length
+      return bytes >= 12 && bytes <= 72 && value.trim() !== '' && !value.includes('\u0000')
+    }, t('auth.validation.passwordBytes')),
+  })
+  return { credentials, registration }
+}
+
+export const { credentials, registration } = buildAuthSchemas()

@@ -1,48 +1,61 @@
-import { z } from 'zod'
-
-const problemSchema = z.object({
-  code: z.string().optional(),
-  traceId: z.string().optional(),
-  errors: z.record(z.string(), z.array(z.string())).optional(),
-  title: z.string().optional(),
-})
+import { i18n } from '@/i18n/config'
 
 export class ApiError extends Error {
   readonly code?: string
   readonly traceId?: string
   readonly fields?: Record<string, string[]>
-  readonly serverTitle?: string
 
   constructor(readonly status: number, payload?: unknown, readonly retryAt?: number) {
     super('CommerceMesh request failed')
-    const result = problemSchema.safeParse(payload)
-    if (result.success) {
-      this.code = result.data.code
-      this.traceId = result.data.traceId
-      this.fields = result.data.errors
-      this.serverTitle = result.data.title
+    if (payload && typeof payload === 'object') {
+      const record = payload as Record<string, unknown>
+      if (typeof record.code === 'string') this.code = record.code
+      if (typeof record.traceId === 'string') this.traceId = record.traceId
+      if (record.errors && typeof record.errors === 'object' && !Array.isArray(record.errors)) {
+        const parsed: Record<string, string[]> = {}
+        for (const [key, value] of Object.entries(record.errors as Record<string, unknown>)) {
+          if (Array.isArray(value) && value.every((item): item is string => typeof item === 'string')) {
+            parsed[key] = value
+          }
+        }
+        if (Object.keys(parsed).length > 0) this.fields = parsed
+      }
     }
   }
 }
 
-const messages: Record<number, string> = {
-  0: 'Şəbəkə bağlantısı kəsilib və ya sorğunun vaxtı bitib.',
-  400: 'Daxil etdiyiniz məlumatları yoxlayın.',
-  401: 'E-poçt və ya parol yanlışdır.',
-  403: 'Bu əməliyyat üçün icazəniz yoxdur.',
-  404: 'Sorğu etdiyiniz məlumat tapılmadı.',
-  409: 'Məlumat dəyişib və ya göndərilən dəyər artıq mövcuddur. Yenilənmiş məlumatı yoxlayın.',
-  422: 'Bu əməliyyat hazırkı məhsul, məbləğ və ya stok vəziyyətinə uyğun deyil.',
-  429: 'Sorğu limiti dolub. Bir qədər sonra yenidən cəhd edin.',
-  503: 'Xidmət müvəqqəti əlçatan deyil.',
+const codeKeys: Record<string, string> = {
+  idempotency_conflict: 'errors.idempotencyConflict',
+  validation_error: 'errors.badRequest',
+  invalid_credentials: 'errors.unauthorized',
+  forbidden: 'errors.forbidden',
+  not_found: 'errors.notFound',
+  conflict: 'errors.conflict',
+  business_rule_violation: 'errors.unprocessable',
+  rate_limited: 'errors.rateLimited',
+  unavailable: 'errors.unavailable',
+  unexpected_error: 'errors.fallback',
+}
+
+const statusKeys: Record<number, string> = {
+  0: 'errors.network',
+  400: 'errors.badRequest',
+  401: 'errors.unauthorized',
+  403: 'errors.forbidden',
+  404: 'errors.notFound',
+  409: 'errors.conflict',
+  422: 'errors.unprocessable',
+  429: 'errors.rateLimited',
+  503: 'errors.unavailable',
 }
 
 export function errorMessage(error: unknown) {
   if (error instanceof ApiError) {
-    if (error.code === 'idempotency_conflict') return 'Bu göndəriş açarı başqa səbət məlumatı ilə istifadə olunub.'
-    if (error.serverTitle === 'A product with this SKU already exists.') return 'Bu SKU artıq başqa məhsula aiddir.'
-    if (error.serverTitle === 'Product version no longer matches.') return 'Məhsulun versiyası dəyişib. Yenilənmiş məlumatı yoxlayın.'
-    return messages[error.status] ?? 'Sorğunu tamamlamaq mümkün olmadı.'
+    const codeKey = error.code ? codeKeys[error.code] : undefined
+    if (codeKey) return i18n.t(codeKey, { ns: 'common' })
+    const statusKey = statusKeys[error.status]
+    if (statusKey) return i18n.t(statusKey, { ns: 'common' })
+    return i18n.t('errors.fallback', { ns: 'common' })
   }
-  return 'Gözlənilməz xəta baş verdi.'
+  return i18n.t('errors.unexpected', { ns: 'common' })
 }

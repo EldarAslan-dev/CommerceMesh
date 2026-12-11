@@ -6,7 +6,7 @@ import { expect, type APIRequestContext, type Page } from '@playwright/test'
 
 export const gateway = process.env.COMMERCEMESH_GATEWAY_URL ?? 'http://127.0.0.1:5080'
 const api = `${gateway}/api`
-export const widths = [360, 390, 768, 1440, 1920]
+export const widths = [360, 390, 768, 1024, 1440, 1920]
 export const seed = { id: '10000000-0000-0000-0000-000000000001', sku: 'MESH-001' }
 export const testPassword = 'synthetic-customer-2026!'
 export const customerEmail = () => `customer-${crypto.randomUUID()}@example.test`
@@ -26,7 +26,7 @@ export async function apiLogin(request: APIRequestContext, credentials = operato
 
 export async function apiRegister(request: APIRequestContext, email = customerEmail()) {
   const response = await request.post(`${api}/auth/register`, {
-    data: { fullName: 'Sınaq Müştərisi', email, password: testPassword },
+    data: { fullName: 'Test Customer', email, password: testPassword },
   })
   expect(response.status()).toBe(201)
   const { accessToken } = await response.json()
@@ -36,14 +36,21 @@ export async function apiRegister(request: APIRequestContext, email = customerEm
 export async function makeProduct(request: APIRequestContext, headers: Record<string, string>, stock: number) {
   const sku = `VERIFY-${crypto.randomUUID().slice(0, 8).toUpperCase()}`
   const response = await request.post(`${api}/ops/catalog/products`, {
-    headers, data: { sku, name: `Sınaq məhsulu ${sku}`, description: 'Brauzer yoxlaması üçün sınaq məhsulu.',
-      priceMinor: 2190, isActive: true },
+    headers,
+    data: {
+      sku,
+      name: `Verification product ${sku}`,
+      description: 'Synthetic product created by live E2E suite.',
+      priceMinor: 2190,
+      isActive: true,
+    },
   })
   expect(response.status()).toBe(201)
   const product = await response.json() as { id: string; sku: string; name: string; description: string; priceMinor: number; version: number }
   if (stock) {
     const initialized = await request.post(`${api}/ops/inventory/adjust`, {
-      headers, data: { productId: product.id, delta: stock, expectedVersion: 0, reason: 'Phase 02 isolated fixture' },
+      headers,
+      data: { productId: product.id, delta: stock, expectedVersion: 0, reason: 'Phase 04 isolated fixture' },
     })
     expect(initialized.status()).toBe(200)
   }
@@ -52,44 +59,43 @@ export async function makeProduct(request: APIRequestContext, headers: Record<st
 
 export async function uiLogin(page: Page, path: string, credentials = operatorCredentials()) {
   await page.goto(`/login?${new URLSearchParams({ returnTo: path })}`)
-  await page.getByLabel('E-poçt').fill(credentials.email)
-  await page.getByLabel('Parol', { exact: true }).fill(credentials.password)
-  await page.getByRole('button', { name: 'Daxil ol', exact: true }).click()
+  await page.getByTestId('auth-email').fill(credentials.email)
+  await page.getByTestId('auth-password').fill(credentials.password)
+  await page.getByTestId('auth-submit').click()
   await expect(page).toHaveURL(url => url.pathname === path.split('?')[0])
 }
 
 export async function uiRegister(page: Page, email: string) {
   await page.goto('/register?returnTo=%2Fcatalog')
-  await page.getByLabel('Ad və soyad').fill('Sınaq Müştərisi')
-  await page.getByLabel('E-poçt').fill(email)
-  await page.getByLabel('Parol', { exact: true }).fill(testPassword)
-  await page.getByRole('button', { name: 'Qeydiyyatdan keç', exact: true }).click()
+  await page.getByTestId('auth-fullname').fill('Test Customer')
+  await page.getByTestId('auth-email').fill(email)
+  await page.getByTestId('auth-password').fill(testPassword)
+  await page.getByTestId('auth-submit').click()
   await expect(page).toHaveURL(/\/catalog$/)
 }
 
 export async function checkout(page: Page, sku: string, auditCart = false) {
-  const catalog = page.getByRole('link', { name: 'Kataloq', exact: true }).first()
-  await catalog.click()
+  await page.locator('header nav a[href="/catalog"]').click()
+  await expect(page).toHaveURL(/\/catalog/)
   await page.getByRole('searchbox').fill(sku)
   await expect(page).toHaveURL(url => url.searchParams.get('search') === sku)
-  await page.getByRole('article').filter({ has: page.getByText(sku, { exact: true }) })
-    .getByRole('button', { name: /səbətə əlavə et/i }).click()
-  await page.getByRole('link', { name: /^Səbət \(/ }).click()
+  await page.getByTestId(`add-to-cart-${sku}`).click()
+  await page.getByTestId('nav-cart').click()
   if (auditCart) {
-    await expect(page.getByRole('link', { name: 'Sifarişə keç' })).toBeVisible()
+    await expect(page.getByTestId('proceed-checkout')).toBeVisible()
     await inspect(page, 'populated-cart', false, true)
   }
-  await page.getByRole('link', { name: 'Sifarişə keç' }).click()
-  await expect(page.getByRole('heading', { name: 'Sifarişi tamamla' })).toBeVisible()
+  await page.getByTestId('proceed-checkout').click()
+  await expect(page).toHaveURL(/\/checkout$/)
 }
 
 export async function sendCheckout(page: Page, scenario: 'Success' | 'Decline') {
-  await page.getByRole('radio', { name: scenario === 'Success' ? /Uğurlu ödəniş/ : /Rədd edilmiş ödəniş/ }).check()
+  await page.getByTestId(`scenario-${scenario}`).check()
   const accepted = page.waitForResponse(response => response.url().endsWith('/api/orders') && response.request().method() === 'POST')
-  await page.getByRole('button', { name: 'Sifarişi göndər' }).click()
+  await page.getByTestId('checkout-submit').click()
   const response = await accepted
   expect(response.status()).toBe(202)
-  await expect(page.getByRole('heading', { name: 'Sifarişin izlənməsi' })).toBeVisible()
+  await expect(page).toHaveURL(/\/orders\/[0-9a-f-]+$/i)
   return { id: (await response.json()).id as string, request: response.request() }
 }
 

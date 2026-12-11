@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
 
 export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const { t } = useTranslation('common')
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
   useEffect(() => {
@@ -15,14 +17,23 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
     }
   }, [])
 
-  return <dialog ref={ref} className="dialog" aria-labelledby={id} onCancel={event => {
-    event.preventDefault()
-    onClose()
-  }}>
-    <div className="dialog-heading">
-      <h2 id={id}>{title}</h2>
-      <button className="icon-button" type="button" aria-label="Bağla" onClick={onClose}><X /></button>
-    </div>
-    {children}
-  </dialog>
+  return (
+    <dialog
+      ref={ref}
+      className="dialog"
+      aria-labelledby={id}
+      onCancel={event => {
+        event.preventDefault()
+        onClose()
+      }}
+    >
+      <div className="dialog-heading">
+        <h2 id={id}>{title}</h2>
+        <button className="icon-button" type="button" aria-label={t('actions.close')} onClick={onClose}>
+          <X aria-hidden="true" />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  )
 }

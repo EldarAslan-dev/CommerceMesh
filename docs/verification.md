@@ -203,3 +203,20 @@ Completed on 2026-12-11 in approved **documentation-only** mode. No backend, fro
 - Audited all 335 publication candidate files (`2.06 MB`), 64 public relative doc links (all resolving inside the candidate set), 317 candidate text files for secrets and private user paths (0 matches), `.config/dotnet-tools.json` preservation, and absence of any project `LICENSE` file or claim.
 
 
+
+# Phase 04 premium UI/UX, motion, and bilingual frontend verification
+
+Completed on 2026-12-11 as a **frontend-only** redesign starting from published commit `4ffefca36e4f3c731af2065d1372c912982098e9`. Zero backend source files, schemas, migrations, Compose definitions, or API contracts were modified; no Git commit or push was performed. Previously recorded Phase 01 backend verification (8 unit + 12 integration, `CM-01`–`CM-09`) remains intact above.
+
+## Newly executed Phase 04 checks & measurements
+
+| Check / Command | Result |
+| --- | --- |
+| M0 baseline capture (`docs/verification/phase04-baseline.md` & `.json`, 84 pre-redesign 6-width screenshots) | PASS — Cold JS `203.98 kB` gz; Mobile Home LCP `2593 ms` / CLS `0.1412`; Catalog LCP `2720 ms` / CLS `0.1412` |
+| `npm audit --json` (in `Client/`, 286 packages after adding `i18next`, `react-i18next`, `gsap`, and 3 `@fontsource-variable/*` fonts) | PASS — 0 known vulnerabilities |
+| `npm run lint` & `npm run typecheck` (in `Client/`) | PASS — 0 errors, 0 warnings |
+| `npm run test` (in `Client/`) | PASS — 14 / 14 Vitest tests (6 component/auth/lossless + 4 WCAG AA contrast token + 4 i18n parity/AST/pseudo-locale) |
+| `npm run build` (in `Client/`) | PASS — 1.22s, 0 chunk warnings; GSAP (`26.70 kB` + `17.03 kB` gz), `operator` locales, and `az` locales isolated in lazy chunks |
+| Final bundle & Lighthouse mobile comparison (`docs/verification/phase04-final.md` & `.json`, 84 post-redesign 6-width screenshots) | PASS — Cold JS `204.22 kB` gz (`+0.24 kB` vs `+15.00 kB` budget, 0 GSAP/operator JS); Home Perf `100` / A11y `100` / LCP `752 ms` / CLS `0.0000` / TBT `42 ms`; Catalog Perf `99` / A11y `100` / LCP `756 ms` / CLS `0.0153` / TBT `95 ms`; 0 horizontal overflows across 14 routes × 6 widths |
+| `npm run test:e2e` (`COMMERCEMESH_CAPTURE=1`, live `commercemesh-finalcheck` Compose) | PASS — 14 / 14 Chromium tests (1.6m, 0 failed, 0 skipped): EN/AZ switching & persistence, axe-core WCAG 2.0/2.1 A/AA (0 serious/critical), reduced-motion & ScrollTrigger cleanup (`length === 0`), +40% pseudo-locale, >=44px mobile targets, full checkout/compensation/outage/retry/concurrency workflows |
+| Evolved SVG banners (`docs/assets/banner.svg`, `docs/assets/banner-static.svg`) | PASS — XML parse, 7-color Obsidian/Forest/Emerald/Jade/Pistachio/Ivory palette, zero script/external assets, Chromium visual render verified |

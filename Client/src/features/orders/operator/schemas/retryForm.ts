@@ -1,6 +1,13 @@
 import { z } from 'zod'
+import { i18n } from '@/i18n/config'
 
-export const retryForm = z.object({
-  reason: z.string().max(500, 'Ən çox 500 işarə yazın.').trim().min(1, 'Səbəbi daxil edin.'),
-})
-export type RetryForm = z.infer<typeof retryForm>
+export function buildRetryFormSchema() {
+  return z.object({
+    reason: z.string()
+      .max(500, i18n.t('sagaDetail.validation.reasonMax', { ns: 'operator' }))
+      .trim()
+      .min(1, i18n.t('sagaDetail.validation.reasonRequired', { ns: 'operator' })),
+  })
+}
+
+export type RetryForm = z.infer<ReturnType<typeof buildRetryFormSchema>>

@@ -1,5 +1,4 @@
 import axios from 'axios'
-import type { z } from 'zod'
 import type { Session } from '@/types/auth'
 import { ApiError } from './errors'
 import { readJson, writeJson } from './json'
@@ -12,21 +11,29 @@ interface Options {
   headers?: Record<string, string>
 }
 
-const client = axios.create({ baseURL: '/api', timeout: 10_000, responseType: 'text',
+export interface SchemaParser<T> {
+  safeParse: (data: unknown) => { success: true; data: T } | { success: false }
+}
+
+const client = axios.create({
+  baseURL: '/api',
+  timeout: 10_000,
+  responseType: 'text',
   transformRequest: [writeJson],
   transformResponse: [value => {
     if (typeof value !== 'string' || !value.trim()) return undefined
     try { return readJson(value) } catch { return undefined }
   }],
 })
+
 function deadline(value: unknown) {
   if (typeof value !== 'string') return undefined
   const result = /^\d+$/.test(value) ? Date.now() + Number(value) * 1000 : Date.parse(value)
   return Number.isFinite(result) ? result : undefined
 }
 
-async function request<T extends z.ZodType>(method: 'get' | 'post' | 'put', url: string,
-  data: unknown, schema: T, { session, signal, params, headers }: Options) {
+async function request<T>(method: 'get' | 'post' | 'put', url: string,
+  data: unknown, schema: SchemaParser<T>, { session, signal, params, headers }: Options): Promise<T> {
   const cancel = session && signal ? AbortSignal.any([session.signal, signal]) : session?.signal ?? signal
   try {
     const response = await client.request<unknown>({
@@ -39,7 +46,7 @@ async function request<T extends z.ZodType>(method: 'get' | 'post' | 'put', url:
     })
     const parsed = schema.safeParse(response.data)
     if (!parsed.success) throw new ApiError(502)
-    return parsed.data as z.output<T>
+    return parsed.data
   } catch (error) {
     if (axios.isCancel(error)) throw new DOMException('Request cancelled', 'AbortError')
     if (!axios.isAxiosError(error)) throw error
@@ -49,11 +56,11 @@ async function request<T extends z.ZodType>(method: 'get' | 'post' | 'put', url:
   }
 }
 
-export function read<T extends z.ZodType>(url: string, schema: T, options: Options = {}) {
+export function read<T>(url: string, schema: SchemaParser<T>, options: Options = {}) {
   return request('get', url, undefined, schema, options)
 }
 
-export function write<T extends z.ZodType>(method: 'post' | 'put', url: string, body: unknown,
-  schema: T, options: Options = {}) {
+export function write<T>(method: 'post' | 'put', url: string, body: unknown,
+  schema: SchemaParser<T>, options: Options = {}) {
   return request(method, url, body, schema, options)
 }

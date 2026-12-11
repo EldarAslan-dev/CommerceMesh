@@ -1,16 +1,27 @@
 import { ReceiptText } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { money } from '@/lib/format'
+import { useTranslation } from 'react-i18next'
+import { money, numeric } from '@/lib/format'
 
 export function CartSummary({ count, preview, children }: { count: number; preview?: bigint; children?: ReactNode }) {
+  const { t } = useTranslation('storefront')
   return (
-    <aside className="customer-summary" aria-label="Sifariş xülasəsi">
-      <div className="customer-summary-heading"><ReceiptText size={22} aria-hidden="true" /><h2>Sifariş xülasəsi</h2></div>
+    <aside className="customer-summary" aria-label={t('cart.summaryAria')}>
+      <div className="customer-summary-heading">
+        <ReceiptText size={20} aria-hidden="true" />
+        <h2>{t('cart.summaryTitle')}</h2>
+      </div>
       <dl>
-        <div><dt>Məhsul sayı</dt><dd>{count}</dd></div>
-        <div className="customer-summary-total"><dt>Təxmini cəm</dt><dd>{preview === undefined ? '—' : money(preview)}</dd></div>
+        <div>
+          <dt>{t('cart.itemCountLabel')}</dt>
+          <dd>{numeric(count)}</dd>
+        </div>
+        <div className="customer-summary-total">
+          <dt>{t('cart.estimatedTotalLabel')}</dt>
+          <dd>{preview === undefined ? '—' : money(preview)}</dd>
+        </div>
       </dl>
-      <p>Yekun məbləği sifariş xidməti təsdiqləyir.</p>
+      <p>{t('cart.authoritativeNote')}</p>
       {children}
     </aside>
   )

@@ -1,42 +1,22 @@
+import { i18n } from '@/i18n/config'
 import type { SagaStep } from '../types/operatorOrders'
 
-export const stepLabels: Record<SagaStep, string> = {
-  AwaitingStock: 'Stok gözlənilir',
-  AwaitingPayment: 'Ödəniş gözlənilir',
-  AwaitingCommit: 'Stok təsdiqi gözlənilir',
-  Compensating: 'Kompensasiya gedir',
-  Confirmed: 'Təsdiqlənib',
-  Failed: 'Uğursuz',
+export function stepLabel(step: string) {
+  return i18n.t(`steps.${step}`, { ns: 'operator', defaultValue: step })
 }
-export const statusLabels = {
-  Pending: 'Gözləyir',
-  StockReserved: 'Stok ayrılıb',
-  Paid: 'Ödənilib',
-  Compensating: 'Kompensasiya gedir',
-  Confirmed: 'Təsdiqlənib',
-  Failed: 'Uğursuz',
-}
-const eventLabels: Record<string, string> = {
-  OrderCreated: 'Sifariş yaradıldı',
-  StockReserved: 'Stok ayrıldı',
-  StockRejected: 'Stok ayrılmadı',
-  ReservationCommitted: 'Stok təsdiqləndi',
-  ReservationCommitRejected: 'Stok təsdiqi rədd edildi',
-  ReservationReleased: 'Stok sərbəst buraxıldı',
-  PaymentSucceeded: 'Sınaq ödənişi qəbul edildi',
-  PaymentFailed: 'Sınaq ödənişi rədd edildi',
-  PaymentRefunded: 'Sınaq ödənişi geri qaytarıldı',
-  CompensationStarted: 'Kompensasiya başladı',
-  CompensationRetryExhausted: 'Kompensasiya cəhdləri bitdi',
-  StepRetried: 'Mərhələ təkrar icra edildi',
-  OperatorRetry: 'Operator təkrar icra istədi',
-  RejectedDeferredEvent: 'Gözlədilən hadisə rədd edildi',
+
+export function statusLabel(status: string) {
+  return i18n.t(`orderStatus.${status}`, { ns: 'common', defaultValue: status })
 }
 
 export function eventLabel(type: string): string {
-  if (type.startsWith('Deferred:')) return `Gözlədildi · ${eventLabel(type.slice(9))}`
-  if (type.startsWith('Late:')) return `Gecikmiş hadisə · ${eventLabel(type.slice(5))}`
-  return eventLabels[type] ?? type
+  if (type.startsWith('Deferred:')) {
+    return i18n.t('events.deferredPrefix', { ns: 'common', label: eventLabel(type.slice(9)) })
+  }
+  if (type.startsWith('Late:')) {
+    return i18n.t('events.latePrefix', { ns: 'common', label: eventLabel(type.slice(5)) })
+  }
+  return i18n.t(`events.${type}`, { ns: 'common', defaultValue: type })
 }
 
 export function stepTone(step: SagaStep) {

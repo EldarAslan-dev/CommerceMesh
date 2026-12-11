@@ -1,0 +1,916 @@
+{
+  "mode": "final",
+  "timestamp": "2026-12-11T11:29:22.882Z",
+  "distChunks": [
+    {
+      "file": "AppLayout-C62pbJNL.css",
+      "rawBytes": 3352,
+      "gzipBytes": 1086,
+      "rawKB": 3.27,
+      "gzipKB": 1.06
+    },
+    {
+      "file": "AppLayout-CfL5DwIy.js",
+      "rawBytes": 3331,
+      "gzipBytes": 1278,
+      "rawKB": 3.25,
+      "gzipKB": 1.25
+    },
+    {
+      "file": "AuthPages-DOYOVeMh.js",
+      "rawBytes": 5561,
+      "gzipBytes": 2340,
+      "rawKB": 5.43,
+      "gzipKB": 2.29
+    },
+    {
+      "file": "CartPage-7ssdwo64.js",
+      "rawBytes": 2176,
+      "gzipBytes": 856,
+      "rawKB": 2.13,
+      "gzipKB": 0.84
+    },
+    {
+      "file": "CatalogPage-CoqyaGLy.js",
+      "rawBytes": 11589,
+      "gzipBytes": 3521,
+      "rawKB": 11.32,
+      "gzipKB": 3.44
+    },
+    {
+      "file": "CheckoutPage-BfuBrr_k.js",
+      "rawBytes": 6856,
+      "gzipBytes": 2492,
+      "rawKB": 6.7,
+      "gzipKB": 2.43
+    },
+    {
+      "file": "Dialog-oEVAMaQl.js",
+      "rawBytes": 841,
+      "gzipBytes": 503,
+      "rawKB": 0.82,
+      "gzipKB": 0.49
+    },
+    {
+      "file": "EventDetails-CC-S8eF5.js",
+      "rawBytes": 2939,
+      "gzipBytes": 1020,
+      "rawKB": 2.87,
+      "gzipKB": 1
+    },
+    {
+      "file": "EventsPage-Dn-gndyN.js",
+      "rawBytes": 4019,
+      "gzipBytes": 1628,
+      "rawKB": 3.92,
+      "gzipKB": 1.59
+    },
+    {
+      "file": "InventoryPage-Du50Wf2b.js",
+      "rawBytes": 12814,
+      "gzipBytes": 3841,
+      "rawKB": 12.51,
+      "gzipKB": 3.75
+    },
+    {
+      "file": "OrderDetailPage-CQZDXNAp.js",
+      "rawBytes": 6537,
+      "gzipBytes": 2275,
+      "rawKB": 6.38,
+      "gzipKB": 2.22
+    },
+    {
+      "file": "OrdersPage-COba2M_2.js",
+      "rawBytes": 2818,
+      "gzipBytes": 1156,
+      "rawKB": 2.75,
+      "gzipKB": 1.13
+    },
+    {
+      "file": "PageHeader-Dmf8Scci.js",
+      "rawBytes": 390,
+      "gzipBytes": 231,
+      "rawKB": 0.38,
+      "gzipKB": 0.23
+    },
+    {
+      "file": "SagaDetailPage-BuV9doWR.js",
+      "rawBytes": 10218,
+      "gzipBytes": 3005,
+      "rawKB": 9.98,
+      "gzipKB": 2.93
+    },
+    {
+      "file": "SagasPage-CHYlil4c.js",
+      "rawBytes": 7650,
+      "gzipBytes": 1929,
+      "rawKB": 7.47,
+      "gzipKB": 1.88
+    },
+    {
+      "file": "ScrollTrigger-CJwmeukk.js",
+      "rawBytes": 42830,
+      "gzipBytes": 17436,
+      "rawKB": 41.83,
+      "gzipKB": 17.03
+    },
+    {
+      "file": "ServicesPage-gy23X-j1.js",
+      "rawBytes": 3252,
+      "gzipBytes": 1373,
+      "rawKB": 3.18,
+      "gzipKB": 1.34
+    },
+    {
+      "file": "StatusBadge-pK7kjjQh.js",
+      "rawBytes": 353,
+      "gzipBytes": 277,
+      "rawKB": 0.34,
+      "gzipKB": 0.27
+    },
+    {
+      "file": "api-BUaM53cu.js",
+      "rawBytes": 86935,
+      "gzipBytes": 24462,
+      "rawKB": 84.9,
+      "gzipKB": 23.89
+    },
+    {
+      "file": "bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2",
+      "rawBytes": 18668,
+      "gzipBytes": 18696,
+      "rawKB": 18.23,
+      "gzipKB": 18.26
+    },
+    {
+      "file": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "rawBytes": 41344,
+      "gzipBytes": 41377,
+      "rawKB": 40.38,
+      "gzipKB": 40.41
+    },
+    {
+      "file": "common-BfGXX3dZ.js",
+      "rawBytes": 5313,
+      "gzipBytes": 2403,
+      "rawKB": 5.19,
+      "gzipKB": 2.35
+    },
+    {
+      "file": "framework-CP3tticC.js",
+      "rawBytes": 311098,
+      "gzipBytes": 97249,
+      "rawKB": 303.81,
+      "gzipKB": 94.97
+    },
+    {
+      "file": "gsap-DkKZwB7F.js",
+      "rawBytes": 70354,
+      "gzipBytes": 27339,
+      "rawKB": 68.71,
+      "gzipKB": 26.7
+    },
+    {
+      "file": "icons-cPAVgRRz.js",
+      "rawBytes": 18304,
+      "gzipBytes": 6538,
+      "rawKB": 17.88,
+      "gzipKB": 6.38
+    },
+    {
+      "file": "index-D3uMVMRD.css",
+      "rawBytes": 47392,
+      "gzipBytes": 10030,
+      "rawKB": 46.28,
+      "gzipKB": 9.79
+    },
+    {
+      "file": "index-d1XKYNkR.js",
+      "rawBytes": 234302,
+      "gzipBytes": 80610,
+      "rawKB": 228.81,
+      "gzipKB": 78.72
+    },
+    {
+      "file": "index.esm-tkrmg-5I.js",
+      "rawBytes": 40492,
+      "gzipBytes": 14019,
+      "rawKB": 39.54,
+      "gzipKB": 13.69
+    },
+    {
+      "file": "inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "rawBytes": 85068,
+      "gzipBytes": 85116,
+      "rawKB": 83.07,
+      "gzipKB": 83.12
+    },
+    {
+      "file": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "rawBytes": 48256,
+      "gzipBytes": 48254,
+      "rawKB": 47.13,
+      "gzipKB": 47.12
+    },
+    {
+      "file": "jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "rawBytes": 15196,
+      "gzipBytes": 15219,
+      "rawKB": 14.84,
+      "gzipKB": 14.86
+    },
+    {
+      "file": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "rawBytes": 40404,
+      "gzipBytes": 40437,
+      "rawKB": 39.46,
+      "gzipKB": 39.49
+    },
+    {
+      "file": "operator-ByQikMv0.js",
+      "rawBytes": 9367,
+      "gzipBytes": 3510,
+      "rawKB": 9.15,
+      "gzipKB": 3.43
+    },
+    {
+      "file": "operator-D_R6Dsyu.js",
+      "rawBytes": 8831,
+      "gzipBytes": 3197,
+      "rawKB": 8.62,
+      "gzipKB": 3.12
+    },
+    {
+      "file": "ops-BHS0kNvI.js",
+      "rawBytes": 1983,
+      "gzipBytes": 992,
+      "rawKB": 1.94,
+      "gzipKB": 0.97
+    },
+    {
+      "file": "ops-CihzCAbY.css",
+      "rawBytes": 13602,
+      "gzipBytes": 3077,
+      "rawKB": 13.28,
+      "gzipKB": 3
+    },
+    {
+      "file": "orderLabels-DlWtML4k.js",
+      "rawBytes": 768,
+      "gzipBytes": 383,
+      "rawKB": 0.75,
+      "gzipKB": 0.37
+    },
+    {
+      "file": "orders-BLESI8N_.js",
+      "rawBytes": 2270,
+      "gzipBytes": 1029,
+      "rawKB": 2.22,
+      "gzipKB": 1
+    },
+    {
+      "file": "rolldown-runtime-BLXQ4ufn.js",
+      "rawBytes": 779,
+      "gzipBytes": 448,
+      "rawKB": 0.76,
+      "gzipKB": 0.44
+    },
+    {
+      "file": "storefront-DgQ5pZnb.js",
+      "rawBytes": 6634,
+      "gzipBytes": 2803,
+      "rawKB": 6.48,
+      "gzipKB": 2.74
+    },
+    {
+      "file": "useAuth-BkzwlcvG.js",
+      "rawBytes": 71614,
+      "gzipBytes": 24281,
+      "rawKB": 69.94,
+      "gzipKB": 23.71
+    },
+    {
+      "file": "useCartReview-BQ6vkr4Q.js",
+      "rawBytes": 3257,
+      "gzipBytes": 1188,
+      "rawKB": 3.18,
+      "gzipKB": 1.16
+    },
+    {
+      "file": "useMutation-YioDHS6c.js",
+      "rawBytes": 2373,
+      "gzipBytes": 986,
+      "rawKB": 2.32,
+      "gzipKB": 0.96
+    },
+    {
+      "file": "useOperatorCatalog-8PnNnSp9.js",
+      "rawBytes": 1350,
+      "gzipBytes": 641,
+      "rawKB": 1.32,
+      "gzipKB": 0.63
+    },
+    {
+      "file": "useOperatorOrders-CPblPsHi.js",
+      "rawBytes": 2219,
+      "gzipBytes": 929,
+      "rawKB": 2.17,
+      "gzipKB": 0.91
+    },
+    {
+      "file": "zod-CXK__zTS.js",
+      "rawBytes": 3387,
+      "gzipBytes": 1276,
+      "rawKB": 3.31,
+      "gzipKB": 1.25
+    }
+  ],
+  "coldStorefrontJs": {
+    "home": {
+      "route": "/",
+      "count": 5,
+      "rawKB": 621.19,
+      "gzipKB": 204.22,
+      "files": [
+        {
+          "file": "/assets/framework-CP3tticC.js",
+          "rawKB": 303.81,
+          "gzipKB": 94.97
+        },
+        {
+          "file": "/assets/icons-cPAVgRRz.js",
+          "rawKB": 17.88,
+          "gzipKB": 6.38
+        },
+        {
+          "file": "/assets/index-d1XKYNkR.js",
+          "rawKB": 228.81,
+          "gzipKB": 78.72
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "rawKB": 0.76,
+          "gzipKB": 0.44
+        },
+        {
+          "file": "/assets/useAuth-BkzwlcvG.js",
+          "rawKB": 69.94,
+          "gzipKB": 23.71
+        }
+      ]
+    },
+    "catalog": {
+      "route": "/catalog",
+      "count": 5,
+      "rawKB": 621.19,
+      "gzipKB": 204.22,
+      "files": [
+        {
+          "file": "/assets/framework-CP3tticC.js",
+          "rawKB": 303.81,
+          "gzipKB": 94.97
+        },
+        {
+          "file": "/assets/icons-cPAVgRRz.js",
+          "rawKB": 17.88,
+          "gzipKB": 6.38
+        },
+        {
+          "file": "/assets/index-d1XKYNkR.js",
+          "rawKB": 228.81,
+          "gzipKB": 78.72
+        },
+        {
+          "file": "/assets/rolldown-runtime-BLXQ4ufn.js",
+          "rawKB": 0.76,
+          "gzipKB": 0.44
+        },
+        {
+          "file": "/assets/useAuth-BkzwlcvG.js",
+          "rawKB": 69.94,
+          "gzipKB": 23.71
+        }
+      ]
+    }
+  },
+  "lighthouseMobile": {
+    "home": {
+      "performanceScore": 100,
+      "accessibilityScore": 100,
+      "lcpMs": 752,
+      "cls": 0,
+      "tbtMs": 42
+    },
+    "catalog": {
+      "performanceScore": 99,
+      "accessibilityScore": 100,
+      "lcpMs": 756,
+      "cls": 0.0153,
+      "tbtMs": 95
+    }
+  },
+  "authenticatedPerfMobile": {
+    "checkout": {
+      "lcpMs": 52,
+      "cls": 0,
+      "maxLongTaskMs": 0
+    },
+    "opsSagas": {
+      "lcpMs": 340,
+      "cls": 0,
+      "maxLongTaskMs": 0
+    }
+  },
+  "routeResponsiveChecks": [
+    {
+      "slug": "home",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "catalog",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "login",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "register",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "checkout",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "orders",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "order-detail",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-sagas",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-saga-detail",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-events",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-services",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-catalog",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    },
+    {
+      "slug": "ops-inventory",
+      "perWidth": [
+        {
+          "width": 360,
+          "scrollWidth": 360,
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "overflow": false
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768,
+          "overflow": false
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024,
+          "overflow": false
+        },
+        {
+          "width": 1440,
+          "scrollWidth": 1440,
+          "overflow": false
+        },
+        {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "overflow": false
+        }
+      ]
+    }
+  ]
+}

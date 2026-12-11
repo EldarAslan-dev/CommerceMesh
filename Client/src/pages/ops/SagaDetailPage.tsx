@@ -1,16 +1,18 @@
-import { ArrowLeft, ArrowUpRight, CircleAlert, Clock3, PackageCheck, RotateCcw, Wallet } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleAlert, Clock3, PackageCheck, RotateCcw, Wallet } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, useParams } from 'react-router-dom'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Pagination } from '@/components/common/Pagination'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { LoadingState } from '@/components/ui/LoadingState'
+import { MotionStatusSwap } from '@/components/ui/MotionPrimitives'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 import { CopyId } from '@/features/orders/operator/components/EventDetails'
 import { SagaRetryForm } from '@/features/orders/operator/components/SagaRetryForm'
 import { SagaTimeline } from '@/features/orders/operator/components/SagaTimeline'
-import { stepLabels, stepTone } from '@/features/orders/operator/components/orderLabels'
+import { stepLabel, stepTone } from '@/features/orders/operator/components/orderLabels'
 import { useEvents, useSaga } from '@/features/orders/operator/hooks/useOperatorOrders'
 import type { Saga } from '@/features/orders/operator/types/operatorOrders'
 import { ApiError } from '@/lib/errors'
@@ -20,93 +22,166 @@ import { RefreshButton, useOpsPage } from './OpsPageTools'
 import './ops.css'
 
 export default function SagaDetailPage() {
+  const { t } = useTranslation('operator')
   const id = uuid.safeParse(useParams().id).data
   const query = useSaga(id)
   const [acceptedId, setAcceptedId] = useState<string>()
   const saga = query.data
-  const title = <Link className="ops-back" to="/ops/sagas"><ArrowLeft size={16} /> Saga nəzarətinə qayıt</Link>
-  if (!id) return <div className="ops-view">{title}<EmptyState title="Saga tapılmadı" description="Sifariş ID-si etibarsızdır." /></div>
-  if (query.isPending) return <div className="ops-view">{title}<LoadingState /></div>
+  const backLink = (
+    <Link className="ops-back" to="/ops/sagas">
+      <ArrowLeft size={16} aria-hidden="true" /> {t('sagaDetail.back')}
+    </Link>
+  )
+
+  if (!id) {
+    return (
+      <div className="ops-view">
+        {backLink}
+        <EmptyState title={t('sagaDetail.invalidIdTitle')} description={t('sagaDetail.invalidIdBody')} />
+      </div>
+    )
+  }
+  if (query.isPending) return <div className="ops-view">{backLink}<LoadingState /></div>
   if (!saga && query.error instanceof ApiError && query.error.status === 404) {
-    return <div className="ops-view">{title}<EmptyState title="Saga tapılmadı" description="Bu ID ilə sifariş axını qeydə alınmayıb." /></div>
+    return (
+      <div className="ops-view">
+        {backLink}
+        <EmptyState title={t('sagaDetail.invalidIdTitle')} description={t('sagaDetail.notFoundBody')} />
+      </div>
+    )
   }
 
-  return <div className="ops-view">
-    {title}
-    <PageHeader title="Saga detalları" description="Cari mərhələ, kompensasiya təsdiqləri və hadisələrin ardıcıllığı.">
-      <RefreshButton refreshing={query.isFetching} error={query.error} onRefresh={() => void query.refetch()} />
-    </PageHeader>
-    {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
-    {query.isPaused && saga && <p className="ops-notice" role="status">Bağlantı gözlənilir. Son alınan məlumat göstərilir.</p>}
-    {acceptedId === id && <p className="ops-success" role="status">Təkrar icra sorğusu qəbul edildi.</p>}
-    {saga && <>
-      <SagaSnapshot saga={saga} />
-      <div className="ops-split">
-        <SagaEvents saga={saga} />
-        <aside className="ops-side-stack">
-          <section className="panel ops-inspector" aria-labelledby="saga-ids">
-            <h2 id="saga-ids">Diaqnostika ID-ləri</h2>
-            <dl className="ops-key-values">
-              <div><dt>Sifariş / korrelyasiya</dt><dd><CopyId value={saga.orderId} label="Sifariş ID-sini kopyala" /></dd></div>
-              <div><dt>Rezervasiya</dt><dd><CopyId value={saga.reservationId} label="Rezervasiya ID-sini kopyala" /></dd></div>
-              <div><dt>Sınaq ödənişi</dt><dd><CopyId value={saga.paymentId} label="Ödəniş ID-sini kopyala" /></dd></div>
-              <div><dt>Son hadisə</dt><dd><CopyId value={saga.lastEventId} label="Son hadisə ID-sini kopyala" /></dd></div>
-            </dl>
-            <Link className="button secondary" to={`/ops/events?orderId=${saga.orderId}`}><ArrowUpRight size={16} /> Jurnalda aç</Link>
-          </section>
-          {saga.step === 'Compensating' && <section className="panel ops-inspector" aria-labelledby="recovery-title">
-            <h2 id="recovery-title"><RotateCcw size={18} /> Bərpa əməliyyatı</h2>
-            <p className="ops-muted">Yalnız tamamlanmamış kompensasiya addımları üçün.</p>
-            <SagaRetryForm saga={saga} refresh={() => query.refetch()} canReview={!query.isFetching && !query.isError && !query.isPaused}
-              onAccepted={() => setAcceptedId(id)} />
-          </section>}
-        </aside>
-      </div>
-    </>}
-  </div>
+  return (
+    <div className="ops-view">
+      {backLink}
+      <PageHeader title={t('sagaDetail.title')} description={t('sagaDetail.subtitle')}>
+        <RefreshButton refreshing={query.isFetching} error={query.error} onRefresh={() => void query.refetch()} />
+      </PageHeader>
+      {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
+      {query.isPaused && saga && <p className="ops-notice" role="status">{t('sagaDetail.pausedNotice')}</p>}
+      {acceptedId === id && <p className="ops-success" role="status" data-testid="saga-retry-accepted">{t('sagaDetail.retryAccepted')}</p>}
+      {saga && (
+        <>
+          <SagaSnapshot saga={saga} />
+          <div className="ops-split">
+            <SagaEvents saga={saga} />
+            <aside className="ops-side-stack">
+              <section className="panel ops-inspector" aria-labelledby="saga-ids">
+                <h2 id="saga-ids">{t('sagaDetail.idsHeading')}</h2>
+                <dl className="ops-key-values">
+                  <div><dt>{t('sagaDetail.orderCorrelation')}</dt><dd><CopyId value={saga.orderId} label={t('sagaDetail.copyOrderAria')} /></dd></div>
+                  <div><dt>{t('sagaDetail.reservationId')}</dt><dd><CopyId value={saga.reservationId} label={t('sagaDetail.copyReservationAria')} /></dd></div>
+                  <div><dt>{t('sagaDetail.paymentId')}</dt><dd><CopyId value={saga.paymentId} label={t('sagaDetail.copyPaymentAria')} /></dd></div>
+                  <div><dt>{t('sagaDetail.lastEventId')}</dt><dd><CopyId value={saga.lastEventId} label={t('sagaDetail.copyEventAria')} /></dd></div>
+                </dl>
+                <Link className="button secondary" to={`/ops/events?orderId=${saga.orderId}`} data-testid="open-in-events">
+                  <ArrowUpRight size={16} aria-hidden="true" /> {t('sagaDetail.openInEvents')}
+                </Link>
+              </section>
+              {saga.step === 'Compensating' && (
+                <section className="panel ops-inspector" aria-labelledby="recovery-title">
+                  <h2 id="recovery-title"><RotateCcw size={18} aria-hidden="true" /> {t('sagaDetail.recoveryHeading')}</h2>
+                  <p className="ops-muted">{t('sagaDetail.recoverySubtitle')}</p>
+                  <SagaRetryForm
+                    saga={saga}
+                    refresh={() => query.refetch()}
+                    canReview={!query.isFetching && !query.isError && !query.isPaused}
+                    onAccepted={() => setAcceptedId(id)}
+                  />
+                </section>
+              )}
+            </aside>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function stageState(saga: Saga, stage: 1 | 2 | 3 | 4): 'done' | 'active' | 'warning' | 'danger' | 'pending' {
+  if (saga.step === 'Confirmed') return 'done'
+  if (saga.step === 'Compensating') return stage === 4 ? 'warning' : stage === 1 && saga.reservationId ? 'done' : 'warning'
+  if (saga.step === 'Failed') {
+    if (stage === 4) return 'danger'
+    if (stage === 1 && saga.reservationId) return 'done'
+    return 'pending'
+  }
+  const activeStage = saga.step === 'AwaitingStock' ? 1 : saga.step === 'AwaitingPayment' ? 2 : 3
+  if (stage < activeStage) return 'done'
+  if (stage === activeStage) return 'active'
+  return 'pending'
 }
 
 function SagaSnapshot({ saga }: { saga: Saga }) {
+  const { t } = useTranslation('operator')
   const terminal = saga.step === 'Confirmed' || saga.step === 'Failed'
 
-  return <section className="panel ops-snapshot" aria-label="Cari saga vəziyyəti">
-    <div className="ops-snapshot-summary">
-      <p className="ops-kicker">Cari mərhələ</p>
-      <h2>{stepLabels[saga.step]}</h2>
-      <StatusBadge label={`Versiya ${numeric(saga.version)}`} tone={stepTone(saga.step)} />
-    </div>
-    <div className="ops-snapshot-block">
-      <span><Clock3 size={17} /> Son müddət</span>
-      {terminal ? <strong>Axın yekunlaşıb</strong> : <strong><time dateTime={saga.deadlineAt}>{dateTime(saga.deadlineAt)}</time></strong>}
-    </div>
-    {saga.step === 'Compensating' && <div className="ops-snapshot-block">
-      <span><PackageCheck size={17} /> Stokun qaytarılması</span>
-      <strong>{saga.awaitingRelease ? 'Təsdiq gözlənilir' : 'Gözlənilmir'}</strong>
-      <span><Wallet size={17} /> Ödənişin qaytarılması</span>
-      <strong>{saga.awaitingRefund ? 'Təsdiq gözlənilir' : 'Gözlənilmir'}</strong>
-    </div>}
-    {saga.failureCode && <div className="ops-snapshot-block">
-      <span><CircleAlert size={17} /> Səbəb kodu</span>
-      <strong><code>{saga.failureCode}</code></strong>
-    </div>}
-  </section>
+  return (
+    <section className="panel ops-snapshot" aria-label={t('sagaDetail.snapshotAria')}>
+      <ol className="ops-stage-rail" aria-hidden="true">
+        <li className="ops-stage-step" data-state={stageState(saga, 1)}><PackageCheck size={15} /> {t('sagaDetail.stageReserve')}</li>
+        <li className="ops-stage-step" data-state={stageState(saga, 2)}><Wallet size={15} /> {t('sagaDetail.stagePayment')}</li>
+        <li className="ops-stage-step" data-state={stageState(saga, 3)}><Clock3 size={15} /> {t('sagaDetail.stageCommit')}</li>
+        <li className="ops-stage-step" data-state={stageState(saga, 4)}><CheckCircle2 size={15} /> {t('sagaDetail.stageSettled')}</li>
+      </ol>
+      <div className="ops-snapshot-grid">
+        <div className="ops-snapshot-summary">
+          <p className="ops-kicker">{t('sagaDetail.currentStepKicker')}</p>
+          <MotionStatusSwap stateKey={`${saga.step}-${saga.version.toString()}`}>
+            <h2>{stepLabel(saga.step)}</h2>
+            <StatusBadge label={t('sagaDetail.versionBadge', { version: numeric(saga.version) })} tone={stepTone(saga.step)} />
+          </MotionStatusSwap>
+        </div>
+        <div className="ops-snapshot-block">
+          <span><Clock3 size={16} aria-hidden="true" /> {t('sagaDetail.deadlineLabel')}</span>
+          {terminal
+            ? <strong>{t('sagaDetail.terminalDone')}</strong>
+            : <strong><time dateTime={saga.deadlineAt}>{dateTime(saga.deadlineAt)}</time></strong>}
+        </div>
+        {saga.step === 'Compensating' && (
+          <div className="ops-snapshot-block">
+            <span><PackageCheck size={16} aria-hidden="true" /> {t('sagaDetail.releaseLabel')}</span>
+            <strong>{saga.awaitingRelease ? t('sagaDetail.awaitingAck') : t('sagaDetail.notAwaitingAck')}</strong>
+            <span><Wallet size={16} aria-hidden="true" /> {t('sagaDetail.refundLabel')}</span>
+            <strong>{saga.awaitingRefund ? t('sagaDetail.awaitingAck') : t('sagaDetail.notAwaitingAck')}</strong>
+          </div>
+        )}
+        {saga.failureCode && (
+          <div className="ops-snapshot-block">
+            <span><CircleAlert size={16} aria-hidden="true" /> {t('sagaDetail.failureCodeLabel')}</span>
+            <strong><code>{saga.failureCode}</code></strong>
+          </div>
+        )}
+      </div>
+    </section>
+  )
 }
 
 function SagaEvents({ saga }: { saga: Saga }) {
+  const { t } = useTranslation('operator')
   const { page, setPage } = useOpsPage('timeline')
   const active = saga.step !== 'Confirmed' && saga.step !== 'Failed'
   const query = useEvents(page, saga.orderId, active, saga.version)
 
-  return <section className="panel ops-data-panel" aria-labelledby="recorded-timeline">
-    <div className="ops-section-head">
-      <div><h2 id="recorded-timeline">Hadisələrin zaman xətti</h2><p className="ops-muted">Qeydə alınmış hadisələr · ən yenidən ən köhnəyə</p></div>
-      <RefreshButton refreshing={query.isFetching} error={query.error} onRefresh={() => void query.refetch()} />
-    </div>
-    {query.isPending && <LoadingState />}
-    {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
-    {query.data && <>
-      {query.data.items.length ? <SagaTimeline rows={query.data.items} /> : <EmptyState title="Hadisə tapılmadı" description="Yeni hadisələr qeydə alındıqca burada görünəcək." />}
-      <Pagination page={query.data.page} pageSize={query.data.pageSize} totalCount={query.data.totalCount} onPage={setPage} />
-    </>}
-  </section>
+  return (
+    <section className="panel ops-data-panel" aria-labelledby="recorded-timeline">
+      <div className="ops-section-head">
+        <div>
+          <h2 id="recorded-timeline">{t('sagaDetail.timelineHeading')}</h2>
+          <p className="ops-muted">{t('sagaDetail.timelineSubtitle')}</p>
+        </div>
+        <RefreshButton refreshing={query.isFetching} error={query.error} onRefresh={() => void query.refetch()} />
+      </div>
+      {query.isPending && <LoadingState />}
+      {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
+      {query.data && (
+        <>
+          {query.data.items.length
+            ? <SagaTimeline rows={query.data.items} />
+            : <EmptyState title={t('sagaDetail.emptyEventsTitle')} description={t('sagaDetail.emptyEventsBody')} />}
+          <Pagination page={query.data.page} pageSize={query.data.pageSize} totalCount={query.data.totalCount} onPage={setPage} />
+        </>
+      )}
+    </section>
+  )
 }

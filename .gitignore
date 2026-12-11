@@ -52,3 +52,7 @@ appsettings.*.[Ll]ocal.json
 /AGENTS.md
 /START_HERE.md
 /PROGRESS.md
+
+# Local bulk responsive verification screenshots (retained locally, excluded from public repo)
+/docs/verification/phase04-baseline-shots/
+/docs/verification/phase04-final-shots/
