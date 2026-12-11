@@ -1,0 +1,162 @@
+name: commercemesh
+x-app-environment: &app-environment
+  ASPNETCORE_ENVIRONMENT: Development
+  ASPNETCORE_HTTP_PORTS: "8080"
+  Jwt__Issuer: commercemesh-local
+  Jwt__Audience: commercemesh-api
+  Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+x-broker-environment: &broker-environment
+  Broker__Uri: amqp://mesh:${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}@rabbitmq:5672/
+x-postgres: &postgres
+  image: postgres:16.14-alpine
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+  restart: unless-stopped
+services:
+  catalog-db:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CATALOG_DB_ADMIN_PASSWORD:?Set CATALOG_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: catalog
+      APP_DB_PASSWORD: ${CATALOG_DB_PASSWORD:?Set CATALOG_DB_PASSWORD in .env}
+    volumes:
+      - catalog-data:/var/lib/postgresql/data
+      - ./Infrastructure/Containers/init-database.sh:/docker-entrypoint-initdb.d/01-commercemesh.sh:ro
+  orders-db:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${ORDERS_DB_ADMIN_PASSWORD:?Set ORDERS_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: orders
+      APP_DB_PASSWORD: ${ORDERS_DB_PASSWORD:?Set ORDERS_DB_PASSWORD in .env}
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+      - ./Infrastructure/Containers/init-database.sh:/docker-entrypoint-initdb.d/01-commercemesh.sh:ro
+  inventory-db:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: inventory
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${INVENTORY_DB_ADMIN_PASSWORD:?Set INVENTORY_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: inventory
+      APP_DB_PASSWORD: ${INVENTORY_DB_PASSWORD:?Set INVENTORY_DB_PASSWORD in .env}
+    volumes:
+      - inventory-data:/var/lib/postgresql/data
+      - ./Infrastructure/Containers/init-database.sh:/docker-entrypoint-initdb.d/01-commercemesh.sh:ro
+  payment-db:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: payment
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PAYMENT_DB_ADMIN_PASSWORD:?Set PAYMENT_DB_ADMIN_PASSWORD in .env}
+      APP_DB_USER: payment
+      APP_DB_PASSWORD: ${PAYMENT_DB_PASSWORD:?Set PAYMENT_DB_PASSWORD in .env}
+    volumes:
+      - payment-data:/var/lib/postgresql/data
+      - ./Infrastructure/Containers/init-database.sh:/docker-entrypoint-initdb.d/01-commercemesh.sh:ro
+  rabbitmq:
+    image: rabbitmq:4.2.5-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: mesh
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+      - ./Infrastructure/Containers/configure-broker.sh:/etc/rabbitmq/configure-commercemesh.sh:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  catalog:
+    build:
+      context: .
+      dockerfile: Services/Catalog/Dockerfile
+    environment:
+      <<: *app-environment
+      ConnectionStrings__Database: Host=catalog-db;Database=catalog;Username=catalog;Password=${CATALOG_DB_PASSWORD};GSS Encryption Mode=Disable
+      Internal__Key: ${CATALOG_SERVICE_KEY:?Set CATALOG_SERVICE_KEY in .env}
+    depends_on:
+      catalog-db:
+        condition: service_healthy
+    restart: unless-stopped
+  orders:
+    build:
+      context: .
+      dockerfile: Services/Orders/Dockerfile
+    environment:
+      <<: [*app-environment, *broker-environment]
+      ConnectionStrings__Database: Host=orders-db;Database=orders;Username=orders;Password=${ORDERS_DB_PASSWORD};GSS Encryption Mode=Disable
+      Internal__CatalogKey: ${CATALOG_SERVICE_KEY:?Set CATALOG_SERVICE_KEY in .env}
+      Services__Catalog: http://catalog:8080/
+      Seed__OperatorEmail: ${OPERATOR_EMAIL:?Set OPERATOR_EMAIL in .env}
+      Seed__OperatorPassword: ${OPERATOR_PASSWORD:?Set OPERATOR_PASSWORD in .env}
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  inventory:
+    build:
+      context: .
+      dockerfile: Services/Inventory/Dockerfile
+    environment:
+      <<: [*app-environment, *broker-environment]
+      ConnectionStrings__Database: Host=inventory-db;Database=inventory;Username=inventory;Password=${INVENTORY_DB_PASSWORD};GSS Encryption Mode=Disable
+      Internal__Key: ${INVENTORY_SERVICE_KEY:?Set INVENTORY_SERVICE_KEY in .env}
+      Internal__CatalogKey: ${CATALOG_SERVICE_KEY:?Set CATALOG_SERVICE_KEY in .env}
+      Services__Catalog: http://catalog:8080/
+    depends_on:
+      inventory-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  payment:
+    build:
+      context: .
+      dockerfile: Services/PaymentSandbox/Dockerfile
+    environment:
+      <<: [*app-environment, *broker-environment]
+      ConnectionStrings__Database: Host=payment-db;Database=payment;Username=payment;Password=${PAYMENT_DB_PASSWORD};GSS Encryption Mode=Disable
+    depends_on:
+      payment-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  gateway:
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    environment:
+      <<: *app-environment
+      Services__Catalog: http://catalog:8080/
+      Services__Orders: http://orders:8080/
+      Services__Inventory: http://inventory:8080/
+      Services__Payment: http://payment:8080/
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-5080}:8080"
+    depends_on:
+      - catalog
+      - orders
+      - inventory
+      - payment
+    restart: unless-stopped
+
+volumes:
+  catalog-data:
+  orders-data:
+  inventory-data:
+  payment-data:
+  rabbit-data:
+

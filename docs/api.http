@@ -1,0 +1,104 @@
+@baseUrl = http://localhost:5080
+@customerToken = REPLACE_WITH_CUSTOMER_ACCESS_TOKEN
+@operatorToken = REPLACE_WITH_OPERATOR_ACCESS_TOKEN
+@productId = 10000000-0000-0000-0000-000000000001
+@orderId = REPLACE_WITH_ORDER_ID
+@operatorEmail = REPLACE_WITH_SEED_EMAIL
+@operatorPassword = REPLACE_WITH_SEED_PASSWORD
+@customerEmail = shopper-one@example.test
+@customerPassword = REPLACE_WITH_TEST_PASSWORD
+@idempotencyKey = catalog-checkout-example-1
+
+### Gateway readiness
+GET {{baseUrl}}/health/ready
+
+### Public catalog
+GET {{baseUrl}}/api/catalog/products?page=1&pageSize=20
+
+### Product
+GET {{baseUrl}}/api/catalog/products/{{productId}}
+
+### Register Customer
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{"fullName":"Demo Customer","email":"{{customerEmail}}","password":"{{customerPassword}}"}
+
+### Login as Operator
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"{{operatorEmail}}","password":"{{operatorPassword}}"}
+
+### Submit checkout
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+Authorization: Bearer {{customerToken}}
+Idempotency-Key: {{idempotencyKey}}
+
+{"lines":[{"productId":"{{productId}}","quantity":1}],"sandboxPaymentScenario":"Success"}
+
+### My orders
+GET {{baseUrl}}/api/orders/my?page=1
+Authorization: Bearer {{customerToken}}
+
+### Order detail
+GET {{baseUrl}}/api/orders/{{orderId}}
+Authorization: Bearer {{customerToken}}
+
+### Timeline
+GET {{baseUrl}}/api/orders/{{orderId}}/timeline
+Authorization: Bearer {{customerToken}}
+
+### Operator catalog
+GET {{baseUrl}}/api/ops/catalog/products?page=1
+Authorization: Bearer {{operatorToken}}
+
+### Create product
+POST {{baseUrl}}/api/ops/catalog/products
+Content-Type: application/json
+Authorization: Bearer {{operatorToken}}
+
+{"sku":"DEMO-009","name":"Sample product","description":"Synthetic item","priceMinor":2000,"isActive":true}
+
+### Update the sample product with its current version
+PUT {{baseUrl}}/api/ops/catalog/products/{{productId}}
+Content-Type: application/json
+Authorization: Bearer {{operatorToken}}
+
+{"sku":"MESH-001","name":"Desk lamp","description":"Adjustable lamp","priceMinor":3990,"isActive":true,"version":1}
+
+### Inventory
+GET {{baseUrl}}/api/ops/inventory?page=1
+Authorization: Bearer {{operatorToken}}
+
+### Adjust stock with the current version, or version 0 for an active product with no stock row
+POST {{baseUrl}}/api/ops/inventory/adjust
+Content-Type: application/json
+Authorization: Bearer {{operatorToken}}
+
+{"productId":"{{productId}}","delta":5,"reason":"Demo restock","expectedVersion":1}
+
+### Operator saga list
+GET {{baseUrl}}/api/ops/sagas?page=1
+Authorization: Bearer {{operatorToken}}
+
+### Operator saga detail
+GET {{baseUrl}}/api/ops/sagas/{{orderId}}
+Authorization: Bearer {{operatorToken}}
+
+### Operator events
+GET {{baseUrl}}/api/ops/events?orderId={{orderId}}
+Authorization: Bearer {{operatorToken}}
+
+### Retry eligible compensation with its current version
+POST {{baseUrl}}/api/ops/sagas/{{orderId}}/retry
+Authorization: Bearer {{operatorToken}}
+Content-Type: application/json
+
+{"reason":"Retry after restoring the broker","expectedVersion":1}
+
+### Observed service readiness
+GET {{baseUrl}}/api/ops/services
+Authorization: Bearer {{operatorToken}}
+
