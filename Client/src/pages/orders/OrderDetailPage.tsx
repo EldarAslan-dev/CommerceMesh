@@ -10,6 +10,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { LoadingState } from '@/components/ui/LoadingState'
 import { useAuth } from '@/features/auth/hooks/useAuth'
+import { ProductImage } from '@/features/catalog/customer/ProductImage'
 import { OrderTimeline } from '@/features/orders/customer/OrderTimeline'
 import { OrderTrackingPanel } from '@/features/orders/customer/OrderTrackingPanel'
 import { terminal, useOrder, useOrderTimeline } from '@/features/orders/customer/orders'
@@ -106,6 +107,7 @@ export function OrderDetailPage() {
                   <ul className="order-line-list">
                     {order.data.lines.map((line) => (
                       <li key={line.productId}>
+                        <ProductImage productId={line.productId} thumbnail />
                         <div>
                           <strong>{line.nameSnapshot}</strong>
                           <small>{line.quantity} × {money(line.unitPriceMinor, order.data?.currency)}</small>

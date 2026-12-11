@@ -38,6 +38,11 @@ export const enStorefront = {
     viewAllCatalog: 'View full catalog',
   },
   catalog: {
+    detailsAria: 'View details for {{name}}',
+    sortPage: 'Sort this page',
+    sortDefault: 'Catalog order',
+    sortPriceLow: 'Price: low to high',
+    sortPriceHigh: 'Price: high to low',
     kicker: 'Active Storefront',
     title: 'Product catalog',
     subtitle: 'Real active items from Catalog. Prices are authoritative in AZN minor units.',

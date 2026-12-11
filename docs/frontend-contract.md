@@ -26,3 +26,5 @@ Pages are one-based, size 20 by default and at most 100. Pages return `items`, `
 Only an order in active processing polls every two seconds. `Paid` waits for inventory commit. `Compensating` waits for the required release/refund acknowledgement. `202` is acceptance. Ambiguous checkout submissions reuse the original request and key. Operator writes require manual reconciliation, fresh versions and a deliberate resubmit on conflict.
 
 Phase 04 preserves the approved Phase 01 baseline. The gateway exposes no saga age timestamp, transport payload or delivery history, order-to-OTLP link, uptime history, or direct Operator stock/product detail reads. All operator counters reflect real `totalCount` and current-page counts only. Backend extensions require separate approval.
+
+Phase 06 uses the same endpoints and guards. The catalog's mobile sort applies to the current server page and compares prices in integer minor units. Search stays server-side. The public catalog exposes active listings, while stock availability is resolved by checkout and its existing inventory reservation workflow. Product detail sheets display the existing catalog record.

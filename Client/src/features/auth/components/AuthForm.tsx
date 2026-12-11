@@ -92,6 +92,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             <Input
               label={t('auth.fullName')}
               autoComplete="name"
+              autoCapitalize="words"
               data-testid="auth-fullname"
               error={errors.fullName?.message}
               {...register('fullName')}
@@ -100,7 +101,9 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           <Input
             label={t('auth.email')}
             type="email"
-            autoComplete="email"
+            autoComplete={signup ? 'email' : 'username'}
+            autoCapitalize="none"
+            spellCheck={false}
             data-testid="auth-email"
             error={errors.email?.message}
             {...register('email')}
@@ -110,6 +113,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
               label={t('auth.password')}
               type={visible ? 'text' : 'password'}
               autoComplete={signup ? 'new-password' : 'current-password'}
+              autoCapitalize="none"
+              spellCheck={false}
               data-testid="auth-password"
               hint={signup ? t('auth.passwordHint') : undefined}
               error={errors.password?.message}

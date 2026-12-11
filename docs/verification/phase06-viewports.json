@@ -1,0 +1,1610 @@
+{
+  "dimensions": {
+    "320p": [
+      320,
+      568
+    ],
+    "360p": [
+      360,
+      800
+    ],
+    "375p": [
+      375,
+      812
+    ],
+    "390p": [
+      390,
+      844
+    ],
+    "393p": [
+      393,
+      852
+    ],
+    "412p": [
+      412,
+      915
+    ],
+    "430p": [
+      430,
+      932
+    ],
+    "768p": [
+      768,
+      1024
+    ],
+    "1024l": [
+      1024,
+      768
+    ],
+    "1440l": [
+      1440,
+      900
+    ],
+    "1920l": [
+      1920,
+      1080
+    ],
+    "844l": [
+      844,
+      390
+    ]
+  },
+  "engines": {
+    "chromium": {
+      "checks": 408,
+      "overflows": 0,
+      "axeStates": 38,
+      "axeViolations": 0,
+      "entries": {
+        "en-home": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2164,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-catalog": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1723,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-login": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-register": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-product-selection": {
+          "violations": []
+        },
+        "en-cart": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-checkout": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1308,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1364,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-orders": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-forbidden": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-not-found": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3387,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1278,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1370,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 999,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-details": {
+          "violations": []
+        },
+        "en-services": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1222,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1974,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-home": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2132,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-catalog": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1693,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-login": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-register": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-product-selection": {
+          "violations": []
+        },
+        "az-cart": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-checkout": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1254,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1333,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-orders": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-forbidden": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-not-found": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3387,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1301,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1393,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 999,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-details": {
+          "violations": []
+        },
+        "az-services": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1222,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "360p": 360,
+            "375p": 375,
+            "390p": 390,
+            "393p": 393,
+            "412p": 412,
+            "430p": 430,
+            "768p": 768,
+            "1024l": 1024,
+            "1440l": 1440,
+            "1920l": 1920,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1974,
+          "header": 63,
+          "columns": "none"
+        }
+      }
+    },
+    "webkit": {
+      "checks": 136,
+      "overflows": 0,
+      "axeStates": 38,
+      "axeViolations": 0,
+      "entries": {
+        "en-home": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2163,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-catalog": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1723,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-login": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-register": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-product-selection": {
+          "violations": []
+        },
+        "en-cart": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-checkout": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1308,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1363,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-orders": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-forbidden": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-not-found": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3394,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1277,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1369,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 999,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-details": {
+          "violations": []
+        },
+        "en-services": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1222,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1969,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-home": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2131,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-catalog": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1692,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-login": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-register": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-product-selection": {
+          "violations": []
+        },
+        "az-cart": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-checkout": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1253,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1333,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-orders": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-forbidden": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-not-found": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3394,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1301,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1393,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 999,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-details": {
+          "violations": []
+        },
+        "az-services": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1222,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1969,
+          "header": 63,
+          "columns": "none"
+        }
+      }
+    },
+    "firefox": {
+      "checks": 136,
+      "overflows": 0,
+      "axeStates": 38,
+      "axeViolations": 0,
+      "entries": {
+        "en-home": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2164,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-catalog": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1723,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "en-login": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-register": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-product-selection": {
+          "violations": []
+        },
+        "en-cart": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-checkout": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1308,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1364,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-orders": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 987,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-forbidden": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-not-found": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 921,
+          "header": 61,
+          "columns": "none"
+        },
+        "en-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3388,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1278,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1370,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1000,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-event-details": {
+          "violations": []
+        },
+        "en-services": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1223,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "en-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1970,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-home": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 2132,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-catalog": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1693,
+          "header": 61,
+          "columns": "176.5px 176.5px"
+        },
+        "az-login": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-register": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-product-selection": {
+          "violations": []
+        },
+        "az-cart": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-checkout": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1254,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-order-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1334,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-orders": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 957,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-forbidden": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-not-found": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 891,
+          "header": 61,
+          "columns": "none"
+        },
+        "az-operator-dashboard": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 3388,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-confirmed": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1302,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-saga-compensated": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1394,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-explorer": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1000,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-event-details": {
+          "violations": []
+        },
+        "az-services": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1223,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-catalog-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1666,
+          "header": 63,
+          "columns": "none"
+        },
+        "az-inventory-management": {
+          "widths": {
+            "320p": 320,
+            "390p": 390,
+            "1440l": 1440,
+            "844l": 844
+          },
+          "violations": [],
+          "height": 1970,
+          "header": 63,
+          "columns": "none"
+        }
+      }
+    }
+  }
+}

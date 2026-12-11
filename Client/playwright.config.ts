@@ -11,7 +11,7 @@ export default defineConfig({
   reporter: 'list',
   use: { ...devices['Desktop Chrome'], baseURL, trace: 'off', screenshot: 'off', video: 'off' },
   webServer: {
-    command: 'npm run preview -- --strictPort --port 5173',
+    command: 'npm run preview -- --strictPort --port 5173 --bypass-lock',
     url: baseURL,
     reuseExistingServer: false,
     timeout: 30_000,

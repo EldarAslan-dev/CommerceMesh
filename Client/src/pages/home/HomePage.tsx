@@ -31,6 +31,19 @@ export function HomePage() {
       return
     }
 
+    if (window.matchMedia('(max-width: 680px), (pointer: coarse)').matches) {
+      window.__commercemeshScrollTriggerCount = () => 0
+      const observer = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting || target.getBoundingClientRect().top < 0) continue
+          target.classList.add('story-stage-enter')
+          observer.unobserve(target)
+        }
+      }, { threshold: 0.3 })
+      container.querySelectorAll('.story-stage').forEach(card => observer.observe(card))
+      return () => observer.disconnect()
+    }
+
     let cancelled = false
     let started = false
     let cleanup: (() => void) | undefined
@@ -88,7 +101,6 @@ export function HomePage() {
 
       cleanup = () => {
         ctx.revert()
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill(true))
       }
       if (cancelled) cleanup()
     }

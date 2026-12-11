@@ -1,7 +1,8 @@
-import { Minus, Package, Plus, Trash2 } from 'lucide-react'
+import { Minus, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { money } from '@/lib/format'
 import { maxLineQuantity, useCart, type CartLine } from '@/stores/cart'
+import { ProductImage } from './ProductImage'
 import type { Product } from './catalog'
 
 export function CartItem({ line, product, unavailable, editable }: {
@@ -17,7 +18,7 @@ export function CartItem({ line, product, unavailable, editable }: {
 
   return (
     <li className="cart-item">
-      <span className="cart-item-icon"><Package size={22} aria-hidden="true" /></span>
+      <ProductImage productId={line.productId} thumbnail className="cart-item-image" />
       <div className="cart-item-info">
         {product?.sku && <small>{product.sku}</small>}
         <strong>{product?.name ?? t('cart.fallbackProduct')}</strong>

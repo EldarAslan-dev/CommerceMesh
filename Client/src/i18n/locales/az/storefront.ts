@@ -40,6 +40,11 @@ export const azStorefront: StorefrontTranslations = {
     viewAllCatalog: 'Tam kataloqa bax',
   },
   catalog: {
+    detailsAria: '{{name}} üçün təfərrüatlara bax',
+    sortPage: 'Bu səhifəni sırala',
+    sortDefault: 'Kataloq sırası',
+    sortPriceLow: 'Qiymət: aşağıdan yuxarı',
+    sortPriceHigh: 'Qiymət: yuxarıdan aşağı',
     kicker: 'Aktiv Mağaza',
     title: 'Məhsul kataloqu',
     subtitle: 'Catalog xidmətindən real aktiv məhsullar. Qiymətlər AZN minor vahidlərdə hesablanır.',

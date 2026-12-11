@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Pagination } from '@/components/common/Pagination'
 import { EmptyState } from '@/components/ui/EmptyState'
+import { Dialog } from '@/components/ui/Dialog'
 import { ErrorState } from '@/components/ui/ErrorState'
 import { LoadingState } from '@/components/ui/LoadingState'
 import { StatusBadge } from '@/components/ui/StatusBadge'
@@ -21,6 +22,7 @@ export default function EventsPage() {
   const orderId = uuid.safeParse(params.get('orderId')).data
   const query = useEvents(page, orderId)
   const [selectedKey, setSelectedKey] = useState('')
+  const [inspectorOpen, setInspectorOpen] = useState(false)
   const detailRef = useRef<HTMLDivElement>(null)
   const validFilter = !params.get('orderId') || Boolean(orderId)
   const selected = query.data?.items.find((entry) => `${entry.orderId}:${entry.sequence}` === selectedKey) ?? query.data?.items[0]
@@ -63,9 +65,12 @@ export default function EventsPage() {
                         className="ops-event-row"
                         aria-pressed={entry === selected}
                         aria-controls="event-inspector"
-                        onClick={() => {
+                        onClick={event => {
                           setSelectedKey(key)
-                          if (window.matchMedia('(max-width: 940px)').matches) {
+                          if (window.matchMedia('(max-width: 680px)').matches) {
+                            event.currentTarget.focus({ preventScroll: true })
+                            setInspectorOpen(true)
+                          } else if (window.matchMedia('(max-width: 940px)').matches) {
                             requestAnimationFrame(() => detailRef.current?.focus())
                           }
                         }}
@@ -87,9 +92,14 @@ export default function EventsPage() {
             )}
             <Pagination page={query.data.page} pageSize={query.data.pageSize} totalCount={query.data.totalCount} onPage={setPage} />
           </section>
-          <div id="event-inspector" tabIndex={-1} ref={detailRef}>
+          <div id="event-inspector" className="ops-desktop-inspector" tabIndex={-1} ref={detailRef}>
             <EventDetails entry={selected} />
           </div>
+          {inspectorOpen && selected && (
+            <Dialog title={t('events.inspectorTitle')} onClose={() => setInspectorOpen(false)} mobileSheet>
+              <EventDetails entry={selected} />
+            </Dialog>
+          )}
         </div>
       )}
     </div>

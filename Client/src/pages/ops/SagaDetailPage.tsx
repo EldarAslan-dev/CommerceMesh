@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleAlert, Clock3, PackageCheck, RotateCcw, Wallet } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ChevronDown, CircleAlert, Clock3, PackageCheck, RotateCcw, Wallet } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
@@ -26,6 +26,7 @@ export default function SagaDetailPage() {
   const id = uuid.safeParse(useParams().id).data
   const query = useSaga(id)
   const [acceptedId, setAcceptedId] = useState<string>()
+  const [expandedIds, setExpandedIds] = useState<string>()
   const saga = query.data
   const backLink = (
     <Link className="ops-back" to="/ops/sagas">
@@ -63,18 +64,28 @@ export default function SagaDetailPage() {
       {saga && (
         <>
           <SagaSnapshot saga={saga} />
+          <Link className="button secondary ops-mobile-saga-events" to={`/ops/events?orderId=${saga.orderId}`}>
+            <ArrowUpRight size={16} aria-hidden="true" /> {t('sagaDetail.openInEvents')}
+          </Link>
           <div className="ops-split">
             <SagaEvents saga={saga} />
             <aside className="ops-side-stack">
               <section className="panel ops-inspector" aria-labelledby="saga-ids">
-                <h2 id="saga-ids">{t('sagaDetail.idsHeading')}</h2>
-                <dl className="ops-key-values">
+                <h2 id="saga-ids">
+                  <span className="ops-desktop-ids-heading">{t('sagaDetail.idsHeading')}</span>
+                  <button type="button" className="ops-ids-toggle" aria-controls="saga-technical-ids"
+                    aria-expanded={expandedIds === saga.orderId}
+                    onClick={() => setExpandedIds(current => current === saga.orderId ? undefined : saga.orderId)}>
+                    {t('sagaDetail.idsHeading')} <ChevronDown size={16} aria-hidden="true" />
+                  </button>
+                </h2>
+                <dl className="ops-key-values" id="saga-technical-ids" data-mobile-expanded={expandedIds === saga.orderId}>
                   <div><dt>{t('sagaDetail.orderCorrelation')}</dt><dd><CopyId value={saga.orderId} label={t('sagaDetail.copyOrderAria')} /></dd></div>
                   <div><dt>{t('sagaDetail.reservationId')}</dt><dd><CopyId value={saga.reservationId} label={t('sagaDetail.copyReservationAria')} /></dd></div>
                   <div><dt>{t('sagaDetail.paymentId')}</dt><dd><CopyId value={saga.paymentId} label={t('sagaDetail.copyPaymentAria')} /></dd></div>
                   <div><dt>{t('sagaDetail.lastEventId')}</dt><dd><CopyId value={saga.lastEventId} label={t('sagaDetail.copyEventAria')} /></dd></div>
                 </dl>
-                <Link className="button secondary" to={`/ops/events?orderId=${saga.orderId}`} data-testid="open-in-events">
+                <Link className="button secondary ops-desktop-saga-events" to={`/ops/events?orderId=${saga.orderId}`} data-testid="open-in-events">
                   <ArrowUpRight size={16} aria-hidden="true" /> {t('sagaDetail.openInEvents')}
                 </Link>
               </section>

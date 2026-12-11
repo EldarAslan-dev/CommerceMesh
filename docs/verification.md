@@ -220,3 +220,69 @@ Completed on 2026-12-11 as a **frontend-only** redesign starting from published 
 | Final bundle & Lighthouse mobile comparison (`docs/verification/phase04-final.md` & `.json`, 84 post-redesign 6-width screenshots) | PASS — Cold JS `204.22 kB` gz (`+0.24 kB` vs `+15.00 kB` budget, 0 GSAP/operator JS); Home Perf `100` / A11y `100` / LCP `752 ms` / CLS `0.0000` / TBT `42 ms`; Catalog Perf `99` / A11y `100` / LCP `756 ms` / CLS `0.0153` / TBT `95 ms`; 0 horizontal overflows across 14 routes × 6 widths |
 | `npm run test:e2e` (`COMMERCEMESH_CAPTURE=1`, live `commercemesh-finalcheck` Compose) | PASS — 14 / 14 Chromium tests (1.6m, 0 failed, 0 skipped): EN/AZ switching & persistence, axe-core WCAG 2.0/2.1 A/AA (0 serious/critical), reduced-motion & ScrollTrigger cleanup (`length === 0`), +40% pseudo-locale, >=44px mobile targets, full checkout/compensation/outage/retry/concurrency workflows |
 | Evolved SVG banners (`docs/assets/banner.svg`, `docs/assets/banner-static.svg`) | PASS — XML parse, 7-color Obsidian/Forest/Emerald/Jade/Pistachio/Ivory palette, zero script/external assets, Chromium visual render verified |
+
+# Product photography verification
+
+The eight products and their immutable IDs come from [CatalogSeeder.cs](../Services/Catalog/Persistence/Seed/CatalogSeeder.cs). [ProductImage.tsx](../Client/src/features/catalog/customer/ProductImage.tsx) uses those IDs on homepage previews, catalog cards, cart and checkout lines, and customer order details. The storefront has no quick-view surface. Products without a mapping use the existing mesh artwork on cards and the package icon in line items. Failed image loads use the same fallback.
+
+## Asset mapping and provenance
+
+The WebP files live in [Client/public/products](../Client/public/products/) as `<stem>-<width>.webp`. Each product has 160 × 120, 320 × 240, 640 × 480, 800 × 600, and 1280 × 960 versions. Line items use 160 px. The 1280 px versions are available for high-density displays and close-up footage.
+
+| SKU | Seeded product | File stem | Generated subject |
+| --- | --- | --- | --- |
+| MESH-001 | Desk lamp | `mesh-001-desk-lamp` | Adjustable matte forest-green metal desk lamp, round base, articulated arm, downward shade |
+| MESH-002 | Paper notebook | `mesh-002-paper-notebook` | Sage A5 notebook, partly open to reveal cream ruled paper |
+| MESH-003 | Ceramic mug | `mesh-003-ceramic-mug` | Empty ivory and pale sage glazed mug with a rounded handle |
+| MESH-004 | Canvas tote | `mesh-004-canvas-tote` | Ecru canvas tote with loop handles and a double-stitched reinforced base |
+| MESH-005 | USB-C cable | `mesh-005-usb-c-cable` | Coiled forest-green braided cable with a visible USB-C connector at each end |
+| MESH-006 | Laptop stand | `mesh-006-laptop-stand` | Foldable satin aluminum stand shown open, with dark rubber pads and feet |
+| MESH-007 | Felt desk mat | `mesh-007-felt-desk-mat` | Flat graphite felt mat with rounded corners and visible felt fibers |
+| MESH-008 | Water bottle | `mesh-008-water-bottle` | Reusable brushed stainless steel bottle with a muted sage screw cap |
+
+All eight source images were generated individually with OpenAI's built-in ImageGen using text only. Each row gives the subject from that product's prompt. The shared prompt requested a horizontal 4:3 studio photograph, one centered product with safe margins, a slightly elevated three-quarter view, a 70 mm lens, realistic materials, a matte warm-ivory backdrop with a soft sage cast, soft lighting from the upper left, and gentle shadows. It excluded props, logos, text, graphics, borders, and watermarks. No retailer or stock photographs were used. Chromium scaled the generated PNGs and encoded the WebPs. The seeded descriptions guided the generated materials and shapes.
+
+## Browser captures
+
+The photography verification exercised all eight seeded products, including thumbnails across cart, checkout, and order detail. [Desktop catalog](assets/screenshots/product-photography/catalog-desktop.png) · [Azerbaijani mobile catalog](assets/screenshots/product-photography/catalog-az-mobile.png)
+
+The captures use the production Vite build and the live catalog and order APIs. The showcase catalog used the clean eight-product demo gateway. Purchase verification used a synthetic account on the separate verification gateway.
+
+## Performance and coverage
+
+The previous storefront used inline vector artwork. The following cold-cache Chromium measurements show the additional encoded photo bytes once every image on the page was scrolled into view. The first viewport can load fewer images because the browser lazy-loads them.
+
+| Viewport | Selected width | Four homepage previews | Eight catalog photos |
+| --- | ---: | ---: | ---: |
+| 1440 px desktop, DPR 1 | 320 px | 12,736 B | 31,234 B |
+| 768 px tablet, DPR 1 | 640 px | 38,346 B | 93,902 B |
+| 360–390 px mobile, DPR 2 | 800 px | 83,654 B | 182,914 B |
+
+All 40 assets total 802,680 B on disk. The eight 160 px line-item images total 13,570 B. Adding the 800 px option reduced the measured DPR 2 mobile catalog payload by 62%. The card aspect ratio and intrinsic image dimensions reserve space before decoding. The observed cumulative layout-shift totals across the tested home and catalog views were 0–0.064, excluding shifts following user input. No horizontal overflow occurred at 360, 390, 768, or 1440 px in the photo checks. These are local Chromium measurements. No new Lighthouse run or cross-browser visual comparison was performed.
+
+| Check | Result |
+| --- | --- |
+| `npm.cmd ci --offline --prefix $stage` with copies of the tracked package manifest and lockfile in a clean temporary directory | PASS, 279 packages installed, 0 vulnerabilities reported |
+| `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` from `Client` | PASS |
+| `npm.cmd run test` from `Client` | PASS, 14 Vitest tests |
+| `npm.cmd run test:e2e` with `COMMERCEMESH_E2E_ENV_FILE=../.env.commercemesh-verification` and `COMMERCEMESH_E2E_COMPOSE_PROJECT=commercemesh-finalcheck` | PASS, 14 Chromium tests against the live API |
+| Photography visual verification against port 5174 | PASS, all 40 variants decoded at their expected dimensions, fallback and bilingual layouts verified, zero axe violations in sampled states |
+| Photography flow verification against port 5175 | PASS, fallback and thumbnails verified in cart, checkout, and confirmed order, zero axe violations or page overflow in sampled states |
+
+# Phase 06 mobile-first verification
+
+The [Phase 06 report](verification/phase06-mobile.md) contains the pre-change audit, responsive and accessibility coverage, sandbox workflow evidence, desktop comparison, and limitations. The [Lighthouse metrics](verification/phase06-lighthouse.json) and [before-and-after screenshots](assets/screenshots/mobile-first/) were collected against production frontend previews using the live demo gateway.
+
+# Phase 07 publication checks
+
+The release combines the approved product photography and mobile experience. The public tree includes 40 optimized WebP files for eight products and 18 new curated screenshots. The wider screenshot archive remained local.
+
+| Fresh release check | Result |
+| --- | --- |
+| `npm run lint` and `npm run typecheck` from `Client` | Passed |
+| `npm run build` from `Client` | Production build passed |
+| `npm run test` from `Client` | 14 passed |
+| `npm run test:e2e` with the existing isolated verification stack | 17 live Chromium tests passed, including checkout replay, compensation, service recovery, and mobile operator workflows |
+| Git whitespace validation, publication path and secret scan, and documentation reference checks | Passed |
+
+The release reuses the Phase 06 browser matrix, axe results, desktop visual comparison, and Lighthouse measurements. Earlier backend checks retain their original provenance. Physical-device and field performance remain unverified.

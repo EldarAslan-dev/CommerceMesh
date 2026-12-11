@@ -34,9 +34,9 @@ export function CheckoutPage() {
         </span>
       </PageHeader>
 
-      <ol className="checkout-steps" aria-hidden="true">
+      <ol className="checkout-steps">
         <li data-active="true">{t('storefront:checkout.stepReview')}</li>
-        <li data-active="true">{t('storefront:checkout.stepPayment')}</li>
+        <li data-active="true" aria-current="step">{t('storefront:checkout.stepPayment')}</li>
         <li data-active="false">{t('storefront:checkout.stepTrack')}</li>
       </ol>
 

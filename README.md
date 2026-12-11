@@ -29,7 +29,8 @@ Splitting orders, inventory, and payments out of a monolith creates partial fail
 
 - [Features by Role & Scope Boundaries](#features-by-role--scope-boundaries)
 - [Bilingual Support (`EN` / `AZ`) & Frontend Architecture](#bilingual-support-en--az--frontend-architecture)
-- [Verified Application Screenshots](#verified-application-screenshots)
+- [Mobile experience](#mobile-experience)
+- [Desktop experience](#desktop-experience)
 - [System Architecture & Data Model](#system-architecture--data-model)
 - [Tech Stack & Repository Layout](#tech-stack--repository-layout)
 - [Requirements & Local Setup (Windows)](#requirements--local-setup-windows)
@@ -61,64 +62,32 @@ Splitting orders, inventory, and payments out of a monolith creates partial fail
 
 ## Bilingual Support (`EN` / `AZ`) & Frontend Architecture
 
-- **English Default with Explicit Azerbaijani Switch:** Powered by `i18next` + `react-i18next` with **no browser language auto-detection**. The UI always starts in English (`en`) unless the user explicitly switches to Azerbaijani (`az`) via the keyboard-accessible header language toggle. Selection persists in `localStorage` (`commercemesh.locale`) and synchronizes `<html lang>` so CSS case transforms handle Azerbaijani `İ`/`ı` accurately.
-- **Bundle-Safe Namespaces:** `common` (`en`, 111 keys) and `storefront` (`en`, 129 keys) boot with the storefront; the `operator` namespace (221 keys) loads lazily only inside the role-guarded operator shell, and all `az` locale bundles load on demand. A Vitest AST + parity guard enforces 100% key/placeholder parity across all 461 keys per locale and fails on hardcoded JSX strings.
+- **English Default with Explicit Azerbaijani Switch:** Powered by `i18next` + `react-i18next` with **no browser language auto-detection**. The UI always starts in English (`en`) unless the user explicitly switches to Azerbaijani (`az`) from the desktop header, mobile account sheet, or operator header. Selection persists in `localStorage` (`commercemesh.locale`) and synchronizes `<html lang>` so CSS case transforms handle Azerbaijani `İ`/`ı` accurately.
+- **Bundle-Safe Namespaces:** The English common and storefront namespaces boot with the storefront. The operator namespace loads inside the role-guarded operator shell, and Azerbaijani bundles load on demand. Vitest checks translation key and placeholder parity and detects hardcoded JSX strings.
 - **Contract-Safe Formatting:** Backend product names, descriptions, enum codes, saga step names, and event types remain verbatim wire values (mapped to localized labels with safe raw fallbacks). Currency (`AZN` via lossless `BigInt` minor units), numbers, dates, and text sorting use `Intl.NumberFormat`, `Intl.DateTimeFormat`, and `Intl.Collator`. Error copy maps strictly by API `error.code` and HTTP status rather than parsing server strings.
-- **Evolved Visual & Motion System:** Light storefront (`#F8FCEF` Ivory, `#245D39` Emerald Forest) and Dark Forest operator console (`#071A12` Obsidian Green, `#123824` Deep Forest, `#B9F58B` Pistachio accents) paired with non-green WCAG AA status colors (cyan/cobalt/amber/crimson), self-hosted variable fonts (`Bricolage Grotesque`, `Inter`, `JetBrains Mono` with full `Ə ə I ı İ i Ö Ü Ç Ş Ğ` coverage), deterministic SVG/CSS product mesh plates (zero stock photos), Motion (`LazyMotion` + `domAnimation`) for React UI states, and scroll-gated lazy GSAP + ScrollTrigger solely on `/` (skipped entirely under `prefers-reduced-motion: reduce`; Lenis rejected to preserve native scroll and keyboard accessibility). See [docs/frontend/phase04-strategy.md](docs/frontend/phase04-strategy.md).
+- **Evolved Visual & Motion System:** Light storefront (`#F8FCEF` Ivory, `#245D39` Emerald Forest) and Dark Forest operator console (`#071A12` Obsidian Green, `#123824` Deep Forest, `#B9F58B` Pistachio accents) paired with non-green WCAG AA status colors (cyan/cobalt/amber/crimson), self-hosted variable fonts (`Bricolage Grotesque`, `Inter`, `JetBrains Mono` with full `Ə ə I ı İ i Ö Ü Ç Ş Ğ` coverage), eight original product photos with deterministic SVG/CSS fallbacks, Motion (`LazyMotion` + `domAnimation`) for React UI states, and scroll-gated lazy GSAP + ScrollTrigger on the desktop home page (skipped entirely under `prefers-reduced-motion: reduce`; Lenis rejected to preserve native scroll and keyboard accessibility). See [docs/frontend/phase04-strategy.md](docs/frontend/phase04-strategy.md).
 
 ---
 
-## Verified Application Screenshots
+## Mobile experience
 
-All screenshots below were captured via Playwright against the running Docker Compose stack using synthetic accounts and seeded catalog items (no credentials or tokens exposed). English (`EN`) is the default presentation, with verified Azerbaijani (`AZ`) captures included below.
+The storefront pairs a compact header with role-aware bottom navigation and a cart count that updates as customers shop. Eight original product photographs are delivered as responsive WebP variants. The catalog uses two columns when space allows, and each product opens a detail sheet. Cart controls, sandbox checkout, and order tracking fit narrow screens without covering form controls.
 
-### Storefront Overview, Catalog & Checkout Flow (`EN` Default)
+The Dark Forest console gives operators compact KPI cards, touch-friendly product and inventory management, and an event inspector that opens over the list. It uses the same live saga, compensation, and readiness data as desktop.
 
-| Storefront Home & Saga Walkthrough (Desktop 1440×900) | Active Product Catalog (Desktop 1440×900) |
-| --- | --- |
-| ![CommerceMesh home page showing Obsidian hero, live mesh overview, and catalog CTAs](docs/assets/screenshots/home-desktop.png) | ![CommerceMesh light storefront displaying seeded catalog products with deterministic mesh plates](docs/assets/screenshots/storefront-desktop.png) |
-| *Editorial home page (`/`) with architectural grid, live service mesh summary, and scroll-driven saga walkthrough.* | *Public catalog served through `/api/catalog/products` with SKU/name search, deterministic SVG/CSS plates, and animated cart actions.* |
-
-| Checkout with Sandbox Outcome (Desktop) | Confirmed Order Timeline (Desktop) |
-| --- | --- |
-| ![Customer checkout screen showing step rail, order summary, and sandbox Success or Decline selector](docs/assets/screenshots/checkout-desktop.png) | ![Confirmed order tracking screen showing StockReserved, PaymentSucceeded, and ReservationCommitted](docs/assets/screenshots/order-tracking-desktop.png) |
-| *Checkout generates a stable `Idempotency-Key`, locks unresolved retries per customer, and explicitly labels sandbox payment modes.* | *Order reaches `Confirmed` only after `ReservationCommitted` is acknowledged by Inventory.* |
-
-| Payment Decline & Stock Release Compensation (Desktop) | Live Service Outage — Held at `StockReserved` |
-| --- | --- |
-| ![Declined order screen showing PaymentFailed, ReservationReleased, and terminal Failed status](docs/assets/screenshots/order-decline-desktop.png) | ![Order held at StockReserved while PaymentSandbox container is stopped](docs/assets/screenshots/restart-in-progress-desktop.png) |
-| *Declined payment transitions through `Compensating` until `ReservationReleased` restores stock, then marks `Failed`.* | *With `payment` stopped in Compose, stock remains reserved and the outbox preserves the pending `ChargeSandbox` command.* |
-
-| PaymentSandbox Restarted — Eventual `Confirmed` | Dark Forest Operator Saga Dashboard (Desktop) |
-| --- | --- |
-| ![Order recovered and transitioned to Confirmed after PaymentSandbox restarts](docs/assets/screenshots/restart-recovered-desktop.png) | ![Dark Forest operator console showing service topology, real saga counts, and filterable table](docs/assets/screenshots/operator-dashboard-desktop.png) |
-| *After `payment` restarts, durable outbox delivery completes payment and inventory commit without customer resubmission.* | *Role-guarded `/ops/sagas` console with real persisted counters, step filters, and primary dense data table.* |
-
-### Dark Forest Operator Diagnostics (`EN` Default)
-
-| Saga Detail & 4-Stage Progression Rail (Desktop) | Event Explorer by Correlation ID (Desktop) |
-| --- | --- |
-| ![Operator saga detail view showing durable step rail, deadline, version, and event history](docs/assets/screenshots/saga-detail-desktop.png) | ![Operator event explorer filtered by order correlation ID with detail inspector](docs/assets/screenshots/event-explorer-desktop.png) |
-| *Shows saga progression, version, participant IDs, compensation flags, timeline, and version-guarded retry when in `Compensating`.* | *Filters persisted `SagaEvents` by exact order/correlation GUID (`GET /api/ops/events?orderId=...`).* |
-
-| Downstream Service Readiness (Desktop) | Bilingual Azerbaijani (`AZ`) Storefront & Operator Console |
-| --- | --- |
-| ![Operator service readiness panel showing all four backend services healthy](docs/assets/screenshots/service-health-desktop.png) | ![Azerbaijani-localized Dark Forest operator dashboard verifying full diacritic rendering](docs/assets/screenshots/operator-dashboard-az-desktop.png) |
-| *Live readiness observations aggregated by the Gateway (`GET /api/ops/services`).* | *Live `AZ` mode (`lang="az"`) rendering Azerbaijani `Ə ə I ı İ i Ö Ü Ç Ş Ğ` glyphs cleanly in self-hosted variable fonts.* |
-
-### Selected Azerbaijani (`AZ`) & Responsive Mobile (`390×844`) Captures
-
-| Home Overview (`AZ`, Desktop) | Storefront Catalog (`AZ`, Desktop) |
-| --- | --- |
-| ![Azerbaijani home overview page at 1440x900](docs/assets/screenshots/home-az-desktop.png) | ![Azerbaijani product catalog at 1440x900](docs/assets/screenshots/storefront-az-desktop.png) |
-
-| Home (Mobile `390×844`) | Storefront (Mobile `390×844`) | Operator Console (Mobile `390×844`) |
+| Mobile home | Product catalog | Operator console in Azerbaijani |
 | --- | --- | --- |
-| ![Mobile home overview at 390x844](docs/assets/screenshots/home-mobile.png) | ![Mobile storefront at 390x844](docs/assets/screenshots/storefront-mobile.png) | ![Mobile operator dashboard at 390x844](docs/assets/screenshots/operator-dashboard-mobile.png) |
+| ![CommerceMesh mobile home with the service mesh and catalog entry point](docs/assets/screenshots/mobile-first/after/en-home.png) | ![Two-column CommerceMesh mobile catalog with original product photography](docs/assets/screenshots/mobile-first/after/en-catalog.png) | ![Azerbaijani Dark Forest operator console with saga metrics and topology](docs/assets/screenshots/mobile-first/after/az-operator-dashboard.png) |
 
-*Additional verified captures: [checkout-mobile.png](docs/assets/screenshots/checkout-mobile.png), [order-tracking-mobile.png](docs/assets/screenshots/order-tracking-mobile.png), [saga-detail-mobile.png](docs/assets/screenshots/saga-detail-mobile.png), [event-explorer-mobile.png](docs/assets/screenshots/event-explorer-mobile.png), [service-health-mobile.png](docs/assets/screenshots/service-health-mobile.png), and Phase 01 gateway smoke evidence [gateway-checkout-smoke.png](docs/evidence/gateway-checkout-smoke.png).*
+See the [product detail sheet](docs/assets/screenshots/mobile-first/after/en-product-selection.png), [sandbox checkout](docs/assets/screenshots/mobile-first/after/en-checkout-payment.png), [confirmed order](docs/assets/screenshots/mobile-first/after/en-order-confirmed.png), and [event inspector](docs/assets/screenshots/mobile-first/after/en-event-details.png). The captures use synthetic accounts and the live local stack. [Responsive audit and before-and-after evidence](docs/verification/phase06-mobile.md)
 
-> **Note on Distributed Tracing Visuals:** End-to-end OpenTelemetry trace propagation across all four services is verified by automated integration test `CM-09` (recorded shared trace `7280ef3dda77ac16b7df95d985a7a51e` in [docs/verification.md](docs/verification.md)). Because order-to-OTLP viewer links are an explicitly deferred extension, no trace-viewer screenshot is fabricated; the operator UI exposes order correlation IDs and durable event sequences directly.
+## Desktop experience
+
+| Storefront home | Active catalog | Dark Forest operator dashboard |
+| --- | --- | --- |
+| ![CommerceMesh desktop home with a service mesh and entry points for shopping](docs/assets/screenshots/mobile-first/after/desktop-home.png) | ![CommerceMesh desktop catalog showing the photographed products](docs/assets/screenshots/mobile-first/after/desktop-catalog.png) | ![CommerceMesh desktop operator dashboard showing service topology and saga metrics](docs/assets/screenshots/operator-dashboard-desktop.png) |
+
+Use the desktop console to inspect [saga progression](docs/assets/screenshots/saga-detail-desktop.png), [events by correlation ID](docs/assets/screenshots/event-explorer-desktop.png), and [service readiness](docs/assets/screenshots/service-health-desktop.png). The recorded [outage](docs/assets/screenshots/restart-in-progress-desktop.png) and [recovery](docs/assets/screenshots/restart-recovered-desktop.png) show checkout resuming when PaymentSandbox comes back online.
 
 ---
 
@@ -327,7 +296,7 @@ CommerceMesh/
     ├── verification/              # Phase 04 baseline vs. final JSON/Markdown performance & responsive reports
     ├── learning-notes.md          # Core invariant, tradeoff, failure walkthrough & 5 interview Q&As
     ├── api.http                   # Reproducible gateway HTTP request collection
-    └── assets/                    # Evolved SVG banners and 22 verified EN/AZ desktop/mobile screenshots
+    └── assets/                    # Original SVG banners and curated EN/AZ captures
 ```
 
 ---
@@ -454,49 +423,30 @@ All public application routes are served under `/api` through the YARP Gateway w
 
 - **Orchestrated Saga vs. 2PC / Choreography:** Choosing a central `Orders` orchestrator makes compensation rules, timeouts, and operator recovery explicit and inspectable, at the cost of `Orders` owning cross-step coordination state and eventual consistency windows.
 - **Single-Host Demo Infrastructure:** Local Compose runs HTTP on loopback without TLS certificates, multi-node RabbitMQ clustering, gateway horizontal replicas, or an external identity provider.
-- **Package vs. Runtime Audit Scope:** Recorded `npm audit` and `NuGetAudit` checks cover locked application dependencies only; container OS image scanning and non-Chromium cross-browser testing were outside the audit scope.
+- **Package vs. Runtime Audit Scope:** Recorded `npm audit` and `NuGetAudit` checks cover locked application dependencies only; the recorded package audits exclude container OS images.
 - **Session Reload Behavior:** Because tokens are memory-only (no refresh cookie store), reloading the browser requires re-authentication.
 
 ---
 
 ## Verification Evidence & Frontend Optimization
 
-> **Provenance Notice:** Backend build, audit, migration, and 20 unit/integration results (`CM-01`–`CM-09`) come from the **previously recorded Phase 01 Codex baseline** in [docs/verification.md](docs/verification.md) (backend code was untouched in Phase 04). All frontend lint, typecheck, 14 Vitest unit/i18n/contrast tests, production build, `npm audit`, Lighthouse mobile metrics, 6-width responsive captures, and 14 live Chromium Playwright E2E tests (`en` + `az`, axe-core WCAG 2.0/2.1 A/AA) were **newly executed in Phase 04** against the running Docker Compose stack.
-
-### Automated Test Summary (48 / 48 Passed — 20 Previously Recorded Backend + 28 Newly Executed Frontend)
-
-| Suite | Command | Provenance | Result |
-| --- | --- | --- | --- |
-| **Backend Restore & Audit** | `dotnet restore CommerceMesh.slnx --locked-mode -p:NuGetAudit=true -p:NuGetAuditMode=all` | Recorded (Phase 01) | **PASS** — 0 vulnerable packages across 8 projects |
-| **Backend Build** | `dotnet build CommerceMesh.slnx --no-restore` | Recorded (Phase 01) | **PASS** — 0 warnings, 0 errors |
-| **Backend Unit & Integration** | `$env:COMMERCEMESH_INTEGRATION='1'; dotnet test CommerceMesh.slnx --no-build --logger 'console;verbosity=detailed'` | Recorded (Phase 01) | **PASS** — 8 unit + 12 integration (0 failed, 0 skipped) |
-| **EF Migrations Check** | `dotnet ef migrations has-pending-model-changes --project Services/<service> --no-build` | Recorded (Phase 01) | **PASS** — all 4 services clean |
-| **Frontend Audit** | `npm audit --json` (in `Client/`) | **Newly Executed (Phase 04)** | **PASS** — 0 known vulnerabilities across 286 packages |
-| **Frontend Lint, Types & Unit** | `npm run lint` · `npm run typecheck` · `npm run test` (in `Client/`) | **Newly Executed (Phase 04)** | **PASS** — 14 tests (6 component/auth/lossless + 4 WCAG AA contrast + 4 i18n parity/AST/pseudo-locale) |
-| **Frontend Production Build** | `npm run build` (in `Client/`) | **Newly Executed (Phase 04)** | **PASS** — 1.22s, 0 chunk warnings; GSAP & operator/az chunks isolated |
-| **Playwright Live E2E (`EN` & `AZ`)** | `npm run test:e2e` (in `Client/`, against live Compose) | **Newly Executed (Phase 04)** | **PASS** — 14 live Chromium tests (1.6m), 6 widths (`360/390/768/1024/1440/1920px`), reduced-motion, ScrollTrigger cleanup, +40% pseudo-locale, axe WCAG 2.0/2.1 A/AA |
-
-### Recorded & Newly Verified Acceptance Coverage
-
-| Scope | Acceptance IDs | Evidence |
+| Suite | Command | Result and provenance |
 | --- | --- | --- |
-| **Backend (`9/9`, Recorded)** | `CM-01` – `CM-09` | Insufficient stock fails with 0 payment attempts (`CM-01`); decline releases stock before `Failed` (`CM-02`); `Confirmed` waits for `ReservationCommitted` across Inventory outage (`CM-03`); duplicate checkout/commands/events produce one effect & `409` on key conflict (`CM-04`); RabbitMQ/Orders restart & CLI `--replay-outbox`/`--replay-inbox` preserve IDs (`CM-05`); 3 retries, timeout, late `PaymentSucceeded` refund, out-of-order commit reversal, malformed DLQ quarantine & version-guarded operator retry (`CM-06`); 2 Inventory replicas competing on last unit never oversell (`CM-07`); anonymous/role/owner/internal-route & 4-DB isolation (`CM-08`); 4-service OTLP shared trace `7280ef3dda77ac16b7df95d985a7a51e` (`CM-09`). |
-| **Frontend (`P02-01`–`P02-07` + Phase 04)** | Bilingual, Motion, A11y & Performance | Verified gateway contract mapping, evolved Obsidian/Forest/Pistachio design system with programmatic WCAG AA contrast tests, `EN`/`AZ` i18n with AST guard, Motion + lazy GSAP ScrollTrigger cleanup, in-memory auth & `lossless-json` `int64`, storefront/checkout/replay/tracking, operator saga/event/health/retry & version-conflict catalog/stock flows, and 22 live EN/AZ screenshots. |
+| Frontend lint, types, and production build | `npm run lint`, `npm run typecheck`, `npm run build` from `Client` | Passed during release verification |
+| Frontend unit tests | `npm run test` from `Client` | 14 passed during release verification |
+| Live browser flows | `npm run test:e2e` from `Client` against the isolated Compose stack | 17 passed during release verification |
+| Backend unit and integration tests | `dotnet test CommerceMesh.slnx` with integration tests enabled | 20 passed in the recorded backend baseline |
 
-### Phase 04 Frontend Performance & Bundle Results (Baseline vs. Final)
+The live browser suite exercises mobile product selection and checkout, bilingual navigation, order ownership, idempotent replay, saga compensation, service recovery, and operator version conflicts. [Release checks and backend evidence](docs/verification.md)
 
-Measured against Vite production preview (`http://127.0.0.1:5175`) backed by the live Compose stack ([docs/verification/phase04-baseline.md](docs/verification/phase04-baseline.md) vs. [docs/verification/phase04-final.md](docs/verification/phase04-final.md)):
+The recorded mobile audit covered 12 viewport sizes in Chromium and four each in WebKit and Firefox. It found no horizontal page overflow or axe violations in the audited English and Azerbaijani states. Thirty-six settled desktop comparison views matched their baselines. [Route and viewport evidence](docs/verification/phase06-viewports.json)
 
-| Metric | Pre-Phase 04 Baseline (`4ffefca`) | Phase 04 Final | Budget / Delta |
-| --- | ---: | ---: | --- |
-| **Cold Storefront JS (Home & Catalog)** | `626.93 kB` raw / `203.98 kB` gz | **`621.19 kB` raw / `204.22 kB` gz** | **`+0.24 kB` gz** (budget: `<= +15.00 kB`, zero GSAP/operator JS) |
-| **Lighthouse Mobile Home (`/`) — Perf / A11y** | `92` / `100` | **`100` / `100`** | `+8` Perf, `100` A11y |
-| **Lighthouse Mobile Home (`/`) — LCP / CLS / TBT** | `2593 ms` / `0.1412` / `41 ms` | **`752 ms` / `0.0000` / `42 ms`** | LCP `<= 2500 ms`, CLS `<= 0.05` |
-| **Lighthouse Mobile Catalog (`/catalog`) — Perf / A11y** | `91` / `100` | **`99` / `100`** | `+8` Perf, `100` A11y |
-| **Lighthouse Mobile Catalog (`/catalog`) — LCP / CLS / TBT** | `2720 ms` / `0.1412` / `20 ms` | **`756 ms` / `0.0153` / `95 ms`** | LCP `<= 2500 ms`, CLS `<= 0.05` |
-| **Auth Mobile Checkout / Operator Max Long Task** | `0 ms` / `0 ms` | **`0 ms` / `0 ms`** | No animation long task `> 200 ms` |
+| Mobile Lighthouse | LCP | CLS | Total Blocking Time |
+| --- | ---: | ---: | ---: |
+| Home | 0.76 s | 0.008 | 116 ms |
+| Catalog | 2.49 s | 0.022 | 32 ms |
 
-Full command logs, chunk breakdowns, and historical Phase 01/02/03 evidence are preserved in [docs/verification.md](docs/verification.md) and [docs/verification/phase04-final.md](docs/verification/phase04-final.md).
+The Lighthouse results are individual local lab samples. Home's final sample showed higher Total Blocking Time than its baseline. Physical-device behavior, real virtual keyboards, and field performance remain unverified. [Methodology and recorded metrics](docs/verification/phase06-mobile.md#mobile-lighthouse-comparison)
 
 ---
 
@@ -504,7 +454,7 @@ Full command logs, chunk breakdowns, and historical Phase 01/02/03 evidence are 
 
 Use synthetic accounts configured in your local `.env` (never real credentials):
 
-1. **Storefront & Registration (0:00–0:20):** Open `http://127.0.0.1:5173` (English default; toggle `EN / AZ` anytime in the top bar), explore the home overview, open `/catalog`, search `MESH`, add `MESH-001` (`Desk lamp`, `39.90 AZN`) to the cart, and register a synthetic customer at `/register`.
+1. **Storefront & Registration (0:00–0:20):** Open `http://127.0.0.1:5173` (English default; switch `EN / AZ` from the desktop header or mobile account sheet), explore the home overview, open `/catalog`, search `MESH`, add `MESH-001` (`Desk lamp`, `39.90 AZN`) to the cart, and register a synthetic customer at `/register`.
 2. **Happy-Path Checkout (0:20–0:40):** Go to `/checkout`, select **Success**, submit (`202 Accepted`), and watch `/orders/:id` poll until `StockReserved` → `PaymentSucceeded` → `ReservationCommitted` → `Confirmed`.
 3. **Payment Decline & Compensation (0:40–1:00):** Place a second checkout with **Decline**; observe `PaymentFailed` → `Compensating` → `ReservationReleased` → `Failed` with reserved stock restored.
 4. **Dark Forest Operator Console & Outage Recovery (1:00–1:30):** Sign out, sign in with your `.env` seeded `Operator`, open `/ops/sagas` to inspect the declined saga detail and click into `/ops/events?orderId=<id>` to trace correlation events, then view `/ops/services` (optionally run `docker compose stop payment` and `docker compose start payment` during checkout to demonstrate live `StockReserved` → `Confirmed` recovery).

@@ -1,0 +1,214 @@
+{
+  "before-home": {
+    "lighthouseVersion": "13.8.0",
+    "fetchTime": "2026-12-11T17:26:21.680Z",
+    "finalDisplayedUrl": "http://127.0.0.1:5177/",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "performance": 1,
+    "accessibility": 1,
+    "lcpMs": 763.1781000000001,
+    "cls": 0.0001948186341934446,
+    "tbtMs": 21.5,
+    "scriptTransferBytes": 211918,
+    "stylesheetTransferBytes": 10898,
+    "productPhotoRequests": [
+      {
+        "file": "mesh-001-desk-lamp-800.webp",
+        "transferBytes": 10916
+      },
+      {
+        "file": "mesh-002-paper-notebook-800.webp",
+        "transferBytes": 23142
+      },
+      {
+        "file": "mesh-003-ceramic-mug-800.webp",
+        "transferBytes": 11214
+      },
+      {
+        "file": "mesh-004-canvas-tote-800.webp",
+        "transferBytes": 39454
+      }
+    ]
+  },
+  "before-catalog": {
+    "lighthouseVersion": "13.8.0",
+    "fetchTime": "2026-12-11T17:26:31.677Z",
+    "finalDisplayedUrl": "http://127.0.0.1:5177/catalog",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "performance": 0.97,
+    "accessibility": 1,
+    "lcpMs": 2566.163375,
+    "cls": 0.01520134747817337,
+    "tbtMs": 44.5,
+    "scriptTransferBytes": 211918,
+    "stylesheetTransferBytes": 10898,
+    "productPhotoRequests": [
+      {
+        "file": "mesh-001-desk-lamp-800.webp",
+        "transferBytes": 10916
+      },
+      {
+        "file": "mesh-002-paper-notebook-800.webp",
+        "transferBytes": 23142
+      },
+      {
+        "file": "mesh-003-ceramic-mug-800.webp",
+        "transferBytes": 11214
+      },
+      {
+        "file": "mesh-004-canvas-tote-800.webp",
+        "transferBytes": 39454
+      },
+      {
+        "file": "mesh-005-usb-c-cable-800.webp",
+        "transferBytes": 33422
+      },
+      {
+        "file": "mesh-006-laptop-stand-800.webp",
+        "transferBytes": 17228
+      },
+      {
+        "file": "mesh-007-felt-desk-mat-800.webp",
+        "transferBytes": 41194
+      }
+    ]
+  },
+  "final-home": {
+    "lighthouseVersion": "13.8.0",
+    "fetchTime": "2026-12-11T17:47:28.370Z",
+    "finalDisplayedUrl": "http://127.0.0.1:5174/",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "performance": 0.99,
+    "accessibility": 1,
+    "lcpMs": 762.9072000000001,
+    "cls": 0.007987836457220952,
+    "tbtMs": 115.5,
+    "scriptTransferBytes": 213749,
+    "stylesheetTransferBytes": 12402,
+    "productPhotoRequests": [
+      {
+        "file": "mesh-001-desk-lamp-640.webp",
+        "transferBytes": 7280
+      },
+      {
+        "file": "mesh-002-paper-notebook-640.webp",
+        "transferBytes": 10180
+      }
+    ]
+  },
+  "final-catalog": {
+    "lighthouseVersion": "13.8.0",
+    "fetchTime": "2026-12-11T17:47:38.566Z",
+    "finalDisplayedUrl": "http://127.0.0.1:5174/catalog",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "performance": 0.98,
+    "accessibility": 1,
+    "lcpMs": 2490.01815,
+    "cls": 0.02177844605589342,
+    "tbtMs": 31.5,
+    "scriptTransferBytes": 213749,
+    "stylesheetTransferBytes": 12402,
+    "productPhotoRequests": [
+      {
+        "file": "mesh-001-desk-lamp-640.webp",
+        "transferBytes": 7280
+      },
+      {
+        "file": "mesh-002-paper-notebook-640.webp",
+        "transferBytes": 10180
+      },
+      {
+        "file": "mesh-003-ceramic-mug-640.webp",
+        "transferBytes": 6766
+      },
+      {
+        "file": "mesh-004-canvas-tote-640.webp",
+        "transferBytes": 15186
+      },
+      {
+        "file": "mesh-005-usb-c-cable-640.webp",
+        "transferBytes": 20128
+      },
+      {
+        "file": "mesh-006-laptop-stand-640.webp",
+        "transferBytes": 11360
+      },
+      {
+        "file": "mesh-007-felt-desk-mat-640.webp",
+        "transferBytes": 19834
+      },
+      {
+        "file": "mesh-008-water-bottle-640.webp",
+        "transferBytes": 5304
+      }
+    ]
+  }
+}

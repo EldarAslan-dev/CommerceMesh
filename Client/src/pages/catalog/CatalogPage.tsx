@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react'
+import { ArrowDownUp, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
@@ -22,7 +22,18 @@ export function CatalogPage() {
   const inputPage = Number(params.get('page') ?? 1)
   const page = Number.isInteger(inputPage) && inputPage >= 1 && inputPage <= 2_147_483_647 ? inputPage : 1
   const catalog = useProducts(debounced, page)
-  const updateSearch = (value: string) => setParams(value ? { search: value } : {}, { replace: true })
+  const sort = params.get('sort') === 'price-asc' ? 'price-asc' : params.get('sort') === 'price-desc' ? 'price-desc' : ''
+  const updateSearch = (value: string) => setParams({
+    ...(value ? { search: value } : {}), ...(sort ? { sort } : {}),
+  }, { replace: true })
+  const products = catalog.data?.items
+  const visibleProducts = sort && products
+    ? products.toSorted((left, right) => {
+      if (left.priceMinor === right.priceMinor) return 0
+      const comparison = left.priceMinor < right.priceMinor ? -1 : 1
+      return sort === 'price-asc' ? comparison : -comparison
+    })
+    : products
 
   return (
     <div className="customer-page">
@@ -38,22 +49,39 @@ export function CatalogPage() {
               {t('storefront:catalog.count', { count: numeric(catalog.data.totalCount) })}
             </span>
           )}
-          <div className="catalog-search">
-            <Search size={19} aria-hidden="true" />
-            <label className="sr-only" htmlFor="catalog-search">{t('storefront:catalog.searchLabel')}</label>
-            <input
-              id="catalog-search"
-              type="search"
-              value={search}
-              placeholder={t('storefront:catalog.searchPlaceholder')}
-              maxLength={200}
-              onChange={(event) => updateSearch(event.target.value)}
-            />
-            {search && (
-              <button type="button" aria-label={t('common:actions.clearSearch')} onClick={() => updateSearch('')}>
-                <X size={17} aria-hidden="true" />
-              </button>
-            )}
+          <div className="catalog-search-row">
+            <div className="catalog-search" role="search">
+              <Search size={19} aria-hidden="true" />
+              <label className="sr-only" htmlFor="catalog-search">{t('storefront:catalog.searchLabel')}</label>
+              <input
+                id="catalog-search"
+                type="search"
+                value={search}
+                placeholder={t('storefront:catalog.searchPlaceholder')}
+                maxLength={200}
+                enterKeyHint="search"
+                onChange={(event) => updateSearch(event.target.value)}
+              />
+              {search && (
+                <button type="button" aria-label={t('common:actions.clearSearch')} onClick={() => updateSearch('')}>
+                  <X size={17} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <label className="catalog-sort">
+              <ArrowDownUp size={18} aria-hidden="true" />
+              <span className="sr-only">{t('storefront:catalog.sortPage')}</span>
+              <select value={sort} onChange={event => {
+                const next = new URLSearchParams(params)
+                if (event.target.value) next.set('sort', event.target.value)
+                else next.delete('sort')
+                setParams(next, { replace: true })
+              }}>
+                <option value="">{t('storefront:catalog.sortDefault')}</option>
+                <option value="price-asc">{t('storefront:catalog.sortPriceLow')}</option>
+                <option value="price-desc">{t('storefront:catalog.sortPriceHigh')}</option>
+              </select>
+            </label>
           </div>
         </div>
       </section>
@@ -78,9 +106,9 @@ export function CatalogPage() {
             )}
           </EmptyState>
         )}
-        {!!catalog.data?.items.length && (
+        {!!visibleProducts?.length && (
           <div className="product-grid">
-            {catalog.data.items.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
+            {visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
           </div>
         )}
         {catalog.data && (
@@ -88,7 +116,10 @@ export function CatalogPage() {
             page={page}
             pageSize={catalog.data.pageSize}
             totalCount={catalog.data.totalCount}
-            onPage={(next) => setParams({ ...(search ? { search } : {}), ...(next === 1 ? {} : { page: String(next) }) })}
+            onPage={(next) => setParams({
+              ...(search ? { search } : {}), ...(sort ? { sort } : {}),
+              ...(next === 1 ? {} : { page: String(next) }),
+            })}
           />
         )}
       </section>

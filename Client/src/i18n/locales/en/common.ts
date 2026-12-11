@@ -4,6 +4,10 @@ export const enCommon = {
     description: 'Event-driven checkout, saga orchestration, and inventory compensation across bounded services.',
   },
   nav: {
+    mobileHome: 'Home',
+    mobileCart: 'Cart',
+    mobileOrders: 'Orders',
+    account: 'Account',
     skipToMain: 'Skip to main content',
     storefrontMenu: 'Storefront navigation',
     home: 'Overview',

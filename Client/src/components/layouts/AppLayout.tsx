@@ -84,13 +84,18 @@ export function AppLayout() {
               type="button"
               className="icon-button drawer-button"
               aria-label={t('common:nav.openMenu')}
+              aria-haspopup="dialog"
               data-testid="ops-drawer-open"
-              onClick={() => setDrawer(true)}
+              onClick={event => {
+                event.currentTarget.focus({ preventScroll: true })
+                setDrawer(true)
+              }}
             >
               <Menu size={20} aria-hidden="true" />
             </button>
             <span className="ops-breadcrumb">
-              {t('operator:shell.sectionTitle')} <b aria-hidden="true">/</b> {section ? t(`operator:${section.key}`) : ''}
+              <span className="ops-breadcrumb-root">{t('operator:shell.sectionTitle')} <b aria-hidden="true">/</b> </span>
+              {section ? t(`operator:${section.key}`) : ''}
             </span>
             <LanguageSwitcher />
             <span className="operator-tag">{t('operator:shell.roleTag')}</span>
@@ -112,7 +117,7 @@ export function AppLayout() {
           </main>
         </div>
         {drawer && (
-          <Dialog title={t('operator:shell.sectionTitle')} onClose={() => setDrawer(false)}>
+          <Dialog title={t('operator:shell.sectionTitle')} onClose={() => setDrawer(false)} mobileSheet>
             <OpsNav onNavigate={() => setDrawer(false)} />
             <Link className="ops-store-link" to="/" onClick={() => setDrawer(false)}>
               {t('operator:shell.backToStorefront')}

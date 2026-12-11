@@ -1,4 +1,5 @@
 import { Boxes, Cpu, Layers3, Package } from 'lucide-react'
+import { useId } from 'react'
 
 function hashString(input: string) {
   let hash = 0
@@ -11,6 +12,7 @@ function hashString(input: string) {
 const icons = [Package, Boxes, Layers3, Cpu] as const
 
 export function ProductMeshPlate({ sku, seed }: { sku: string; seed: string }) {
+  const patternId = useId()
   const hash = hashString(`${sku}:${seed}`)
   const variant = hash % 4
   const Icon = icons[variant]
@@ -23,11 +25,11 @@ export function ProductMeshPlate({ sku, seed }: { sku: string; seed: string }) {
     <div className="product-plate" data-variant={variant} aria-hidden="true">
       <svg className="product-plate-svg" viewBox="0 0 280 140" fill="none" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <pattern id={`mesh-grid-${variant}-${hash % 97}`} width="24" height="24" patternUnits="userSpaceOnUse">
+          <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" stroke="currentColor" strokeOpacity="0.11" strokeWidth="1" />
           </pattern>
         </defs>
-        <rect width="280" height="140" fill={`url(#mesh-grid-${variant}-${hash % 97})`} />
+        <rect width="280" height="140" fill={`url(#${patternId})`} />
         <path
           d={`M ${nodeX} ${nodeY} L 140 70 L ${auxX} ${auxY}`}
           stroke="currentColor"

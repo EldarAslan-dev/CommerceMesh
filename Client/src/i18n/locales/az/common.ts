@@ -6,6 +6,10 @@ export const azCommon: CommonTranslations = {
     description: 'Məhdud xidmətlər arasında hadisə yönümlü sifariş, saga orkestrasiyası və anbar kompensasiyası.',
   },
   nav: {
+    mobileHome: 'Ana səhifə',
+    mobileCart: 'Səbət',
+    mobileOrders: 'Sifarişlər',
+    account: 'Hesab',
     skipToMain: 'Əsas məzmuna keç',
     storefrontMenu: 'Mağaza menyusu',
     home: 'İcmal',

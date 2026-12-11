@@ -84,8 +84,15 @@
   .ops-topbar { padding-inline: 16px; }
 }
 @media (max-width: 600px) {
-  .ops-main { padding: 18px 14px 48px; }
-  .ops-topbar { gap: 6px; padding-inline: 10px; }
+  .ops-main {
+    padding: 12px max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .ops-topbar {
+    min-height: 60px;
+    gap: 4px;
+    padding: calc(5px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 5px max(8px, env(safe-area-inset-left));
+  }
   .ops-breadcrumb { font-size: 0.82rem; }
+  .ops-breadcrumb-root { display: none; }
   .operator-tag { display: none; }
 }
